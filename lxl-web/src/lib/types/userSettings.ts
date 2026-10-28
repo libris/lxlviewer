@@ -29,6 +29,8 @@ export type UserSettings = {
 	debug?: DebugFlags[];
 	prefersNearMe?: boolean;
 	selectableResults?: boolean;
+	showSearchPaths?: boolean;
+	showQueryCodes?: boolean;
 };
 
 export enum DebugFlags {
