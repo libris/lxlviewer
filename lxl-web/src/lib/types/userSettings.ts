@@ -31,6 +31,7 @@ export type UserSettings = {
 	selectableResults?: boolean;
 	showSearchPaths?: boolean;
 	showQueryCodes?: boolean;
+	displayMode?: DisplayMode;
 };
 
 export enum DebugFlags {
@@ -40,3 +41,5 @@ export enum DebugFlags {
 export enum SettingsParams {
 	favouriteLibraries = 'favouriteLibraries'
 }
+
+export type DisplayMode = 'default' | 'gallery';
