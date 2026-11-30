@@ -238,7 +238,8 @@ export default {
 		yearAsc: 'Oldest first',
 		yearDesc: 'Newest first'
 	},
-	displayMode: {
+	viewMode: {
+		label: 'View mode',
 		default: 'Default view',
 		gallery: 'Gallery view'
 	},

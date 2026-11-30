@@ -6,7 +6,7 @@
 	import { Fmt, JsonLd, LensType } from '#lib/types/xl.ts';
 	import { LxlLens } from '#lib/types/display.ts';
 	import { Elem, HeadingElem, ShowLabelsOptions } from '#lib/types/decoratedData.ts';
-	import type { DisplayMode } from '#lib/types/userSettings.ts';
+	import type { ViewMode } from '#lib/types/userSettings.ts';
 	import { normalizeId } from '#lib/utils/http.ts';
 	import { bookAspectRatio } from '#lib/utils/bookAspectRatio.ts';
 	import { isResourceNode } from '#lib/utils/resourceData.ts';
@@ -22,7 +22,7 @@
 	type Props = {
 		item: SearchResultItem;
 		itemNo?: number;
-		variant?: DisplayMode;
+		variant?: ViewMode;
 		selectable?: boolean;
 		allowImage?: boolean;
 		linkToResource?: boolean;
@@ -56,7 +56,6 @@
 	}: Props = $props();
 
 	let id = $derived(normalizeId(item[JsonLd.ID]) ?? '');
-	let cardId = $derived(`resource-card-${id}`);
 	let titleId = $derived(`card-title-${id}`);
 	let bodyId = $derived(`card-body-${id}`);
 	let footerId = $derived(`card-footer-${id}`);
@@ -239,13 +238,14 @@
 
 <div class="resource-card-container h-full @container/card">
 	<article
-		id={cardId}
+		{id}
 		class={[
 			'resource-card grid w-full gap-x-4 transition-colors print:break-inside-avoid',
 			variant,
-			variant === 'default' && 'p-3'
+			variant === 'default' && 'p-3',
+			selectable && 'selectable'
 		]}
-		class:selectable
+		data-testid="resource-card"
 	>
 		{#if selectable}
 			<ResourceCardSelect {id} {itemNo} {titleId} {variant} />

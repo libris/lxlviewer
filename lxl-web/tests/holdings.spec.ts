@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 
 test('Holdings panel displays a card', async ({ page }) => {
 	await page.goto('/fxqqg6xr2062ndl?holdings=PhysicalResource');
-	await expect(page.locator('dialog [data-testid="search-card"]')).toBeVisible();
+	await expect(page.locator('dialog [data-testid="resource-card"]')).toBeVisible();
 });
 
 test('Holdings panel has a search', async ({ page }) => {

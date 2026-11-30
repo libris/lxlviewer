@@ -1,6 +1,6 @@
 import Cookies from 'js-cookie';
 import {
-	type DisplayMode,
+	type ViewMode,
 	ExpandedState,
 	type MyLibrariesType,
 	SettingsParams,
@@ -134,8 +134,8 @@ export class UserSettings {
 		this.update('showQueryCodes', setting);
 	}
 	
-	setDisplayMode(setting: DisplayMode) {
-		this.update('displayMode', setting);
+	setViewMode(setting: ViewMode) {
+		this.update('viewMode', setting);
 	}
 
 	get myLibraries() {
@@ -178,8 +178,8 @@ export class UserSettings {
 		return this.settings.showQueryCodes;
 	}
 	
-	get displayMode() {
-		return this.settings.displayMode;
+	get viewMode() {
+		return this.settings.viewMode;
 	}
 
 	toURLSearchParams(): URLSearchParams {

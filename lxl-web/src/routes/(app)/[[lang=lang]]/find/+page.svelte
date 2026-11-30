@@ -50,8 +50,8 @@
 	const collapseLeadingPaneBtnId = 'collapse-leading-pane-btn';
 
 	const offset = $derived(parseInt(page.url.searchParams.get('_offset') || '0'));
-	const displayMode = $derived(userSettings.displayMode || 'default');
-	const isGallery = $derived(displayMode === 'gallery');
+	const viewMode = $derived(userSettings.viewMode || 'default');
+	const isGallery = $derived(viewMode === 'gallery');
 
 	function onOpenLeadingPane() {
 		userSettings.openLeadingPane();
@@ -103,7 +103,7 @@
 						{#each searchResult.items as item, index (item['@id'] + index)}
 							<li class={[!isGallery && 'border-t border-t-neutral first:border-t-0']}>
 								<ResourceCard
-									variant={displayMode}
+									variant={viewMode}
 									{item}
 									headingElement={HeadingElem.H2}
 									itemNo={offset + (index + 1)}
