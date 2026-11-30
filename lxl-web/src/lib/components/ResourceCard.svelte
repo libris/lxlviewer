@@ -165,7 +165,8 @@
 	<div
 		class={[
 			'resource-image mx-auto mb-2 flex w-full items-end justify-center',
-			aspectRatio === 'square' && 'aspect-square rounded-lg bg-neutral-100 p-3'
+			aspectRatio === 'square' && 'aspect-square rounded-lg',
+			fadeInImage && 'bg-neutral-100 p-3'
 		]}
 	>
 		{#if item.image}
@@ -179,7 +180,7 @@
 					? 'high'
 					: undefined}
 				class={[
-					'w-full object-center transition-opacity',
+					'w-full object-bottom transition-opacity',
 					aspectRatio === 'square' && 'aspect-square',
 					fadeInImage && !loadedImage && 'opacity-0 motion-reduce:opacity-100 noscript:opacity-100',
 					isPerson ? 'rounded-full object-cover' : 'object-contain'

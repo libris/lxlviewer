@@ -97,7 +97,7 @@
 						class={[
 							!isGallery && 'flex flex-col',
 							isGallery &&
-								'grid p-2 gap-4 grid-cols-1 lg:p-3 @lg/result:grid-cols-2 @3xl/result:grid-cols-3 @5xl/result:grid-cols-4 @7xl/result:grid-cols-5 @10xl/result:grid-cols-6'
+								'grid p-4 gap-6 grid-cols-1 lg:p-6 @lg/result:grid-cols-2 @3xl/result:grid-cols-3 @5xl/result:grid-cols-4 @7xl/result:grid-cols-5 @10xl/result:grid-cols-6'
 						]}
 					>
 						{#each searchResult.items as item, index (item['@id'] + index)}
