@@ -27,6 +27,7 @@
 	import BiClockHistory from '~icons/bi/clock-history';
 	import BiBank from '~icons/bi/bank';
 	import BiJournalText from '~icons/bi/journal-text';
+	import BiFileText from '~icons/bi/file-text';
 	import type { SVGAttributes } from 'svelte/elements';
 	import type { Component } from 'svelte';
 
@@ -57,7 +58,8 @@
 		'Sk%C3%B6nlitteratur': BiBook,
 		Facklitteratur: BiBook,
 		'Barn-%20och%20ungdomslitteratur': BiBook,
-		// Text: BiBook,
+
+		Text: BiFileText,
 
 		// categories / old work types
 		Cartography: BiMap,

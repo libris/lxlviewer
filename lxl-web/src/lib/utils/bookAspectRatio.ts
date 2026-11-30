@@ -13,5 +13,6 @@ const BOOKTYPE = [
 	'Seriella%20publikationer',
 	'Periodika',
 	'NotatedMusic',
-	'uppsok'
+	'uppsok',
+	'Text'
 ];
