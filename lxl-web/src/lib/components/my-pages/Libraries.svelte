@@ -176,7 +176,7 @@
 </div>
 
 <style>
-	:global(.my-libraries-result li:first-of-type .search-card) {
+	:global(.my-libraries-result li:first-of-type .resource-card) {
 		border-top: none;
 	}
 </style>

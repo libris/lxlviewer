@@ -10,7 +10,7 @@
 	import { stripAnchor } from '#lib/utils/http.ts';
 	import { Fmt, JsonLd, type DisplayDecorated } from '#lib/types/xl.ts';
 	import type { LibraryResultItem, SearchResultItem } from '#lib/types/search.ts';
-	import type { DisplayMode } from '#lib/types/userSettings.ts';
+	import type { ViewMode } from '#lib/types/userSettings.ts';
 	import { Elem, ShowLabelsOptions } from '#lib/types/decoratedData.ts';
 	import DecoratedData2 from '#lib/components/DecoratedData2.svelte';
 	import MyLibsHoldingIndicator from '#lib/components/MyLibsHoldingIndicator.svelte';
@@ -23,7 +23,7 @@
 	type Props = {
 		item: SearchResultItem | LibraryResultItem;
 		id: string;
-		variant: DisplayMode;
+		variant: ViewMode;
 	};
 
 	const { item, id, variant = 'default' }: Props = $props();

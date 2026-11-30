@@ -237,7 +237,8 @@ export default {
 		yearAsc: 'Äldst först',
 		yearDesc: 'Nyast först'
 	},
-	displayMode: {
+	viewMode: {
+		label: 'Visningsläge',
 		default: 'Standardvy',
 		gallery: 'Gallerivy'
 	},

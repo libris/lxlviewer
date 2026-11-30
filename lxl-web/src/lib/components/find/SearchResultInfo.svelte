@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { JsonLd } from '#lib/types/xl.ts';
 	import type { SearchResult } from '#lib/types/search.js';
-	import type { DisplayMode } from '#lib/types/userSettings.ts';
+	import type { ViewMode } from '#lib/types/userSettings.ts';
 	import { getUserSettings } from '#lib/contexts/userSettings.js';
 	import { MY_LIBRARIES_FILTER_ALIAS } from '#lib/constants/facets.js';
 	import { displayMappingToString } from '#lib/utils/displayMappingToString.js';
@@ -51,13 +51,13 @@
 		return false;
 	});
 
-	let displayMode = $state(userSettings.displayMode || 'default');
+	let viewMode = $state(userSettings.viewMode || 'default');
 
 	const displayOptions = $derived([
-		{ value: 'default', label: page.data.t('displayMode.default') },
-		{ value: 'gallery', label: page.data.t('displayMode.gallery') }
+		{ value: 'default', label: page.data.t('viewMode.default') },
+		{ value: 'gallery', label: page.data.t('viewMode.gallery') }
 	]);
-	let DisplayIcon = $derived(displayMode === 'gallery' ? BiGrid : BiViewList);
+	let DisplayIcon = $derived(viewMode === 'gallery' ? BiGrid : BiViewList);
 
 	function toggleSelectAll(e: Event) {
 		const checkbox = e.target as HTMLInputElement;
@@ -116,11 +116,14 @@
 					<span class="text-subtle pointer-events-none absolute top-0 p-2">
 						<DisplayIcon aria-hidden="true" />
 					</span>
+					<label for="search-viewselect" class="sr-only">
+						{page.data.t('viewMode.label')}
+					</label>
 					<select
-						id="search-display-select"
+						id="search-viewselect"
 						class="btn btn-primary w-px appearance-none px-8 @lg/content:w-auto"
-						bind:value={displayMode}
-						onchange={(e) => userSettings.setDisplayMode(e.currentTarget.value as DisplayMode)}
+						bind:value={viewMode}
+						onchange={(e) => userSettings.setViewMode(e.currentTarget.value as ViewMode)}
 					>
 						{#each displayOptions as option (option.value)}
 							<option value={option.value}>{option.label}</option>

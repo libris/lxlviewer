@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { getSelectionContext } from '#lib/contexts/selection.svelte.ts';
-	import type { DisplayMode } from '#lib/types/userSettings.ts';
+	import type { ViewMode } from '#lib/types/userSettings.ts';
 
 	type Props = {
 		id: string;
 		itemNo?: number;
 		titleId: string;
-		variant?: DisplayMode;
+		variant?: ViewMode;
 	};
 
 	let { id, itemNo = undefined, titleId, variant = 'default' }: Props = $props();

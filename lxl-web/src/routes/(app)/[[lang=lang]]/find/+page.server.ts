@@ -99,7 +99,7 @@ export const load = async ({ params, url, locals, fetch, depends }) => {
 		}
 	}
 
-	const imageSize = locals.userSettings.displayMode === 'gallery' ? Width.MEDIUM : Width.SMALL;
+	const imageSize = locals.userSettings.viewMode === 'gallery' ? Width.MEDIUM : Width.SMALL;
 
 	const searchResult = await asResult({
 		view: result,

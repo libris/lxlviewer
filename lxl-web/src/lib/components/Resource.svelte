@@ -895,7 +895,7 @@
 		}
 	}
 
-	:global([role='tabpanel'] .\@container\/card:first-of-type .search-card) {
+	:global([role='tabpanel'] .\@container\/card:first-of-type .resource-card) {
 		border-top: none;
 	}
 
