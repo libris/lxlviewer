@@ -245,7 +245,8 @@
 		class={[
 			'resource-card grid w-full gap-x-4 transition-colors print:break-inside-avoid',
 			variant,
-			variant === 'default' && 'p-3',
+			!galleryCard && 'p-3',
+			galleryCard && 'h-full',
 			selectable && 'selectable'
 		]}
 		data-testid="resource-card"
@@ -500,6 +501,8 @@
 				'footer'
 				'actions'
 				'debug';
+
+			grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {
