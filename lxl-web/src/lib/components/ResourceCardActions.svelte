@@ -29,6 +29,8 @@
 	const { item, id, variant = 'default' }: Props = $props();
 	const modal = getModalContext();
 
+	const galleryCard = $derived(variant === 'gallery');
+
 	// better way to check if data is an instance?
 	const isInstanceCard = $derived(
 		item[JsonLd.TYPE] === 'PhysicalResource' || item[JsonLd.TYPE] === 'DigitalResource'
@@ -76,9 +78,9 @@
 
 <div
 	class={[
-		'card-actions flex flex-wrap w-full gap-1 pt-1.5 print:hidden',
-		variant === 'default' && 'justify-end sm:pt-0',
-		variant === 'gallery' && 'mt-auto'
+		'card-actions flex flex-wrap w-full pt-1.5 print:hidden',
+		!galleryCard && 'justify-end gap-1 sm:pt-0',
+		galleryCard && 'mt-auto gap-2'
 	]}
 >
 	{#if isLibraryCard(item)}
@@ -97,7 +99,10 @@
 
 {#snippet freeOnline()}
 	<a
-		class="btn btn-primary h-7 rounded-full md:h-8"
+		class={[
+			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			galleryCard && 'btn-gallery-card link-subtle'
+		]}
 		href={firstMediaLink}
 		target="_blank"
 		use:popover={{
@@ -112,7 +117,10 @@
 
 {#snippet citeBtn()}
 	<a
-		class="btn btn-primary h-7 min-w-22.5 rounded-full md:h-8"
+		class={[
+			!galleryCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
+			galleryCard && 'btn-gallery-card link-subtle'
+		]}
 		href={getCiteLink(page.url, id)}
 		onclick={(event) => handleClickCite(event, id, modal)}
 	>
@@ -126,7 +134,10 @@
 	{@const alreadyAdded =
 		userSettings.myLibraries && Object.keys(userSettings.myLibraries).includes(item.libraryId)}
 	<button
-		class="btn btn-primary h-7 rounded-full md:h-8"
+		class={[
+			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			galleryCard && 'btn-gallery-card link-subtle'
+		]}
 		type="button"
 		onclick={() =>
 			alreadyAdded
@@ -160,7 +171,10 @@
 
 {#snippet holdingsButton()}
 	<a
-		class="btn btn-primary h-7 min-w-28 rounded-full md:h-8"
+		class={[
+			!galleryCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
+			galleryCard && 'btn-gallery-card link-subtle'
+		]}
 		href={page.data.localizeHref(getHoldingsLink(page.url, id))}
 		data-sveltekit-preload-data={isInstanceCard ? 'false' : ''}
 		data-sveltekit-reset="false"
@@ -194,5 +208,12 @@
 <style lang="postcss">
 	.card-actions {
 		grid-area: actions;
+	}
+
+	.btn-gallery-card {
+		display: flex;
+		align-items: center;
+		gap: calc(var(--spacing) * 1);
+		font-size: var(--text-sm);
 	}
 </style>
