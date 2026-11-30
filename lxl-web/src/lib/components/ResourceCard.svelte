@@ -500,6 +500,11 @@
 				'footer'
 				'actions'
 				'debug';
+
+			& :global(.person-extra),
+			& :global(.contribution-role) {
+				display: none;
+			}
 		}
 	}
 

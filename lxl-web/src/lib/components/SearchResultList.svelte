@@ -230,10 +230,6 @@
 				}
 			}
 		}
-		& :global(.person-extra),
-		& :global(.contribution-role) {
-			display: none;
-		}
 
 		& > ul {
 			gap: calc(var(--spacing) * 3);
