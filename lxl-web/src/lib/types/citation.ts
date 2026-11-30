@@ -26,7 +26,17 @@ export interface CSLName {
 
 export type CSLType =
 	| 'book'
+	| 'chapter'
+	| 'article'
 	| 'article-journal'
+	| 'article-magazine'
+	| 'article-newspaper'
+	| 'entry-encyclopedia'
+	| 'paper-conference'
+	| 'speech'
+	| 'report'
+	| 'patent'
+	| 'dataset'
 	| 'thesis'
 	| 'periodical'
 	| 'map'
@@ -61,13 +71,18 @@ export interface CSLJSON extends CSLRoles {
 	issued?: CSLDate;
 	abstract?: string;
 	'container-title'?: string;
+	'collection-title'?: string;
+	'collection-number'?: string | number;
+	'event-title'?: string;
 	DOI?: string;
 	edition?: string | number;
 	ISBN?: string;
 	ISSN?: string;
 	issue?: string | number;
 	keyword?: string;
+	number?: string | number;
 	'number-of-pages'?: string | number;
+	page?: string;
 	publisher?: string;
 	'publisher-place'?: string;
 	title?: string;
