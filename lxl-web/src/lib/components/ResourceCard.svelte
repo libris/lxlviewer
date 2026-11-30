@@ -30,6 +30,7 @@
 		allowLinks?: boolean;
 		allowActions?: boolean;
 		allowPopovers?: boolean;
+		suppressProperty?: string[];
 		headingElement?: HeadingElem;
 		aspectRatio?: 'square' | 'landscape'; // only used for collections on startpage todo: remove
 		lazyImage?: boolean;
@@ -48,6 +49,7 @@
 		allowLinks = true,
 		allowActions = true,
 		allowPopovers = true,
+		suppressProperty = undefined,
 		headingElement = HeadingElem.H2,
 		aspectRatio = 'square',
 		lazyImage = false,
@@ -357,6 +359,7 @@
 							narrower: 5,
 							identifiedBy: 3
 						}}
+						{suppressProperty}
 						allowLinks={true}
 						{allowPopovers}
 						parent={Elem.Div}
@@ -497,15 +500,6 @@
 				'actions'
 				'debug';
 		}
-
-		& .card-body {
-			& :global([data-property='isPartOf']) {
-				display: -webkit-box;
-				-webkit-line-clamp: 3;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-			}
-		}
 	}
 
 	.card-image {
@@ -564,13 +558,6 @@
 
 		& :global(dd) {
 			display: inline;
-		}
-
-		& :global([data-property='isPartOf']) {
-			display: -webkit-box;
-			-webkit-line-clamp: 2;
-			-webkit-box-orient: vertical;
-			overflow: hidden;
 		}
 
 		/* hasPart + part hack, should be combined into a virtual property */

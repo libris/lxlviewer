@@ -20,7 +20,7 @@
 		lazyImages?: boolean;
 		fadeInImages?: boolean;
 		listElement?: HTMLUListElement | undefined;
-		// suppressProperty?: string[];
+		suppressProperty?: string[];
 		headingElement?: HeadingElem;
 	};
 
@@ -37,7 +37,7 @@
 		lazyImages = false,
 		fadeInImages = false,
 		listElement = $bindable(),
-		// suppressProperty = undefined,
+		suppressProperty = undefined,
 		headingElement = HeadingElem.H2
 	}: Props = $props();
 
@@ -122,6 +122,7 @@
 						{item}
 						{headingElement}
 						allowActions={false}
+						{suppressProperty}
 						lazyImage={typeof lazyImagesAfterIndex === 'number' && index > lazyImagesAfterIndex}
 						highPriorityImage={typeof lazyImagesAfterIndex === 'number' &&
 							index <= lazyImagesAfterIndex}
