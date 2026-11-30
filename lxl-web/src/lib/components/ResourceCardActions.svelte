@@ -90,7 +90,7 @@
 	{#if isInstanceCard}
 		{@render citeBtn()}
 	{/if}
-	{#if id && item.numberOfHolders >= 0 && page.data.features.holdings}
+	{#if id && item.numberOfHolders > 0 && page.data.features.holdings}
 		{@render holdingsButton()}
 	{/if}
 </div>
