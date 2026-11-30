@@ -146,6 +146,36 @@ test('change sort -> facets are updated with new sorting', async ({ page }) => {
 	await expect(link).toHaveAttribute('href', /_sortKeyByLang\.sv/);
 });
 
+test('has a view select', async ({ page }) => {
+	await expect(page.getByLabel('Visningsläge')).toBeVisible();
+});
+
+test('selecting "gallery" produces a grid view', async ({ page }) => {
+	const list = page.locator('.search-result-content').getByRole('list', { name: 'Sökresultat' });
+	await expect(list).toContainClass('flex');
+	await page.getByLabel('Visningsläge').selectOption('gallery');
+	await expect(list).toContainClass('grid');
+});
+
+test('changing view mode sets a cookie', async ({ page, context }) => {
+	const beforeCookies = await context.cookies();
+	expect(beforeCookies).toEqual([]);
+	await page.getByLabel('Visningsläge').selectOption('gallery');
+
+	const afterCookies = await context.cookies();
+	const firstCookie = afterCookies[0];
+	expect(firstCookie.name).toEqual('userSettings');
+	const userSettings = JSON.parse(decodeURIComponent(firstCookie.value));
+	expect(userSettings.viewMode).toMatch('gallery');
+});
+
+test('user view select is preserved', async ({ page }) => {
+	const list = page.locator('.search-result-content').getByRole('list', { name: 'Sökresultat' });
+	await page.getByLabel('Visningsläge').selectOption('gallery');
+	await page.reload();
+	await expect(list).toContainClass('grid');
+});
+
 test('has pagination', async ({ page }) => {
 	await expect(page.getByTestId('pagination')).toBeVisible();
 });
