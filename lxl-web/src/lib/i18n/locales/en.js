@@ -134,6 +134,7 @@ export default {
 		intendedAudience: 'Intended audience',
 		classification: 'Classification',
 		'librissearch:derivedFromPublisher': 'Metadata source',
+		'swepub:contentType': 'Content label',
 		nationality: 'Nationality',
 		hasOccupation: 'Has Occupation',
 		fieldOfActivity: 'Field of Activity',

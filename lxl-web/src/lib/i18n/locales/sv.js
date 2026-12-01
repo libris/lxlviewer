@@ -133,6 +133,7 @@ export default {
 		intendedAudience: 'Målgrupp',
 		classification: 'Klassifikation',
 		'librissearch:derivedFromPublisher': 'Metadatakälla',
+		'swepub:contentType': 'Innehållsmärkning',
 		nationality: 'Nationalitet/verksamhetsland',
 		hasOccupation: 'Har yrke eller sysselsättning',
 		fieldOfActivity: 'Verksamhetsområde',
