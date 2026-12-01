@@ -320,7 +320,7 @@
 						{/if}
 					</svelte:element>
 				</hgroup>
-				{#if webCardHeaderExtra}
+				{#if webCardHeaderExtra && !galleryCard}
 					<!-- header extra -->
 					<p class={['card-header-extra', galleryCard && 'mt-1 line-clamp-2']}>
 						<DecoratedData2
