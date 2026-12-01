@@ -303,7 +303,7 @@
 						class={[
 							'card-header-title decorated-heading',
 							!galleryCard && 'text-base',
-							galleryCard && 'text-base line-clamp-3'
+							galleryCard && 'text-base line-clamp-2'
 						]}
 					>
 						{#if resourceLink}
