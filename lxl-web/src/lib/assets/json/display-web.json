@@ -236,6 +236,21 @@
 						"_find"
 					]
 				},
+				"Resource": {
+					"@id": "Resource-chips",
+					"@type": "fresnel:Lens",
+					"classLensDomain": "Resource",
+					"showProperties": [
+						{ "alternateProperties": ["title", "prefLabel", "label", "name", "code", "uri"] },
+						"isPartOf",
+						"isDefinedBy",
+						{
+							"alternateProperties": [
+								{ "subPropertyOf": "category", "range": "https://id.kb.se/term/swepub/HostType" }
+							]
+						}
+					]
+				},
 				"SeriesMembership": {
 					"@id": "SeriesMembership-chips",
 					"@type": "fresnel:Lens",
@@ -2219,6 +2234,25 @@
 				"fresnel:contentBefore": ": ",
 				"fresnel:contentFirst": ""
 			}
+		},
+		"Resource-category-format": {
+			"@id": "Resource-category-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["Resource"],
+			"fresnel:propertyFormatDomain": ["category"],
+			"fresnel:propertyFormat": {
+				"fresnel:contentBefore": " "
+			}
+		},
+		"HostType-format": {
+			"@id": "HostType-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["https://id.kb.se/term/swepub/HostType"],
+			"fresnel:resourceFormat": {
+				"fresnel:contentBefore": "(",
+				"fresnel:contentAfter": ")"
+			},
+			"fresnel:resourceStyle": ["contribution-role lowercase"]
 		},
 		"bibdb:PostalAddress-format": {
 			"@id": "bibdb:PostalAddress-format",
