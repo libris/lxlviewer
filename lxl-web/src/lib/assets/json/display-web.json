@@ -1115,6 +1115,7 @@
 						"production",
 						"manufacture",
 						"distribution",
+						"swepub:funder",
 						"copyright",
 						"copyrightDate",
 						"projectedProvisionDate",
