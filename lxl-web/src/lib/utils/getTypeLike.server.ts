@@ -173,13 +173,12 @@ function getTypeLike(thing: FramedData, vocabUtil: VocabUtil): TypeLike {
 	}
 
 	if (
-		asArray(thing.category).some((c) => c[JsonLd.ID]?.startsWith('https://id.kb.se/term/swepub'))
+		asArray(thing['swepub:contentType']).some((c) =>
+			c[JsonLd.ID]?.startsWith('https://id.kb.se/term/swepub')
+		)
 	) {
 		result.identifyQualifier = [];
-		asArray(thing.category).forEach((c) => {
-			if (c[JsonLd.TYPE] === 'https://id.kb.se/term/swepub/OutputType') {
-				result.identify.push(c);
-			}
+		asArray(thing['swepub:contentType']).forEach((c) => {
 			if (c[JsonLd.TYPE] === 'https://id.kb.se/term/swepub/ContentType') {
 				result.identifyQualifier?.push(c);
 			}
