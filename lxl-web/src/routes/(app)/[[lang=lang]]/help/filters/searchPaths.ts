@@ -12,6 +12,7 @@ import {
 import { asArray, isObject } from '#lib/utils/misc.js';
 import { getUriSlug } from '#lib/utils/http.js';
 
+// FIXME: clean up these
 const MERGES = 'ls:merges';
 const CATEGORY = 'category';
 const SEARCH_FILTER_CATEGORY = 'https://id.kb.se/vocab/searchfilter';
