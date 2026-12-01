@@ -125,6 +125,14 @@ export class UserSettings {
 		this.update('selectableResults', setting);
 	}
 
+	setShowSearchPaths(setting: boolean) {
+		this.update('showSearchPaths', setting);
+	}
+
+	setShowQueryCodes(setting: boolean) {
+		this.update('showQueryCodes', setting);
+	}
+
 	get myLibraries() {
 		return this.settings?.myLibraries;
 	}
@@ -155,6 +163,14 @@ export class UserSettings {
 
 	get selectableResults() {
 		return this.settings.selectableResults;
+	}
+
+	get showSearchPaths() {
+		return this.settings.showSearchPaths;
+	}
+
+	get showQueryCodes() {
+		return this.settings.showQueryCodes;
 	}
 
 	toURLSearchParams(): URLSearchParams {
