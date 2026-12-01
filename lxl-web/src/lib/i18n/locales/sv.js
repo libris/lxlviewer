@@ -412,7 +412,8 @@ export default {
 		limitLong:
 			'Ditt urval har nått maxgränsen på {selectionLimit} och inget mer kan läggas till. Du kan ta bort valda poster under fliken "Redigera urval"',
 		errorFetch: 'Ett fel uppstod vid datahämtningen',
-		errorCite: 'Ett fel uppstod när referenser skulle skapas'
+		errorCite: 'Ett fel uppstod när referenser skulle skapas',
+		apply: 'Applicera'
 	},
 	banner: {
 		message: 'Tjänster åter i drift',

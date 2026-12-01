@@ -409,7 +409,8 @@ export default {
 		limitLong:
 			'Your selection has reached the maximum limit of {selectionLimit}, and no more items can be added. You can remove selected items under the "Edit selection" tab',
 		errorFetch: 'An error occurred while retrieving the data',
-		errorCite: 'An error occurred while generating the citations'
+		errorCite: 'An error occurred while generating the citations',
+		apply: 'Apply'
 	},
 	banner: {
 		message: 'Services back in operation',
