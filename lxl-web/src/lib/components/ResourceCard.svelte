@@ -376,10 +376,12 @@
 					{@render bibliographyLink()}
 				{/if}
 				{#if item.selectTypeStr}
-					<span class="text-body font-medium">{item.selectTypeStr}</span>
+					<span class="select-type-str text-body font-medium">
+						{item.selectTypeStr}
+					</span>
 				{/if}
 				{#if item.selectTypeStr && cardFooter}
-					<span class="hidden whitespace-pre-wrap md:inline">{'·'}</span>
+					<span class="divider whitespace-pre-wrap">{'·'}</span>
 				{/if}
 				{#if cardFooter}
 					<span>
@@ -388,9 +390,11 @@
 								{@const instances = getInstanceData(obj[Fmt.VALUE])}
 								{#if instances?.years}
 									{#if instances.count > 1}
-										{instances?.count}
-										{page.data.t('search.editions')}
-										{`(${instances.years})`}
+										<span class="instances-years">
+											{instances?.count}
+											{page.data.t('search.editions')}
+											{`(${instances.years})`}
+										</span>
 									{:else}
 										{instances.years}
 									{/if}
@@ -503,6 +507,11 @@
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {
+				display: none;
+			}
+
+			&:has(.instances-years) .select-type-str,
+			&:has(.instances-years) .select-type-str + .divider {
 				display: none;
 			}
 		}
