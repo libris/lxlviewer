@@ -41,6 +41,7 @@
 						"category",
 						"genreForm",
 						"subject",
+						"keyword",
 						"classification",
 						"additionalClassificationDdc",
 						"intendedAudience",
@@ -964,7 +965,7 @@
 					"@id": "Work-web-overview2",
 					"@type": "fresnel:Lens",
 					"classLensDomain": "Work",
-					"showProperties": ["category", "subject", "associatedMedia"]
+					"showProperties": ["category", "subject", "keyword", "associatedMedia"]
 				},
 				"Instance": {
 					"@id": "Instance-web-overview2",
@@ -1577,7 +1578,7 @@
 		"needs-label-format": {
 			"@id": "needs-label-format",
 			"@type": "fresnel:Format",
-			"fresnel:propertyFormatDomain": ["category", "subject"],
+			"fresnel:propertyFormatDomain": ["category", "subject", "keyword"],
 			"fresnel:propertyStyle": ["label"]
 		},
 		"needs-label-sorted-format": {
