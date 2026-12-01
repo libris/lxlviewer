@@ -1,19 +1,16 @@
 import { getSupportedLocale, type LocaleCode, otherLocales } from '#lib/i18n/locales.js';
-import { type Data, type FramedData, JsonLd, LensType, Platform } from '#lib/types/xl.js';
+import { type Data, type FramedData, JsonLd, LensType } from '#lib/types/xl.js';
+import { getFilterKey, getHelpFilterGroups } from '#lib/utils/getQualifierSuggestions.server.js';
 import { asArray, toString } from '#lib/utils/misc.js';
 import { type DisplayUtil, VocabUtil } from '#lib/utils/xl.server.js';
 import type { QualifierDefinition, QualifierDefinitionGroup } from '#lib/types/search.js';
-import { getUriSlug } from '#lib/utils/http.js';
 import { getCompactUri } from 'lxljs/string';
 import { API_URL } from '$app/env/private';
 import { resolveSearchPaths, type SearchPathContext } from './searchPaths.js';
 
 export async function load({ locals, params }) {
 	const locale = getSupportedLocale(params?.lang);
-	const groupedFilters = locals.vocab.getDefinition(Platform.filters);
-	const all = asArray<unknown>(
-		(groupedFilters?.items as Data | undefined)?.[JsonLd.LIST]
-	) as Data[];
+	const all = getHelpFilterGroups(locals.vocab, locals.filters);
 
 	const filterGroups: QualifierDefinitionGroup[] = all.map((group) => ({
 		filters: (asArray<unknown>((group.items as Data | undefined)?.[JsonLd.LIST]) as Data[])
@@ -38,7 +35,7 @@ function mapSearchFilterDefinition(
 		const otherLangLabels = otherLocales(locale).map((l) =>
 			toString(display.lensAndFormat(def, LensType.Chip, l))
 		);
-		const key = getUriSlug(def[JsonLd.ID] as string) as string;
+		const key = getFilterKey(def[JsonLd.ID] as string, vocab);
 		const ctx: SearchPathContext = {
 			locale,
 			getDefinition: (name) => vocab.getDefinition(name),

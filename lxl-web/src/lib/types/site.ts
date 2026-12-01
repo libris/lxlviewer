@@ -45,6 +45,22 @@ export interface AppMenuItem {
 	href: string;
 }
 
+/**
+ * Filters are referenced by full IRI, compact IRI (e.g. "swepub:funder") or slug (e.g. "contributor").
+ */
+export interface FiltersConfig {
+	/** IRI of a PartialCollectionView of filter groups, shown on the filter help page */
+	help?: string;
+	/** Only suggest filters in `help` (and featured/boosted) instead of all search filters in vocab */
+	onlySuggestFromHelp?: boolean;
+	/** Shown as suggestions before typing, and boosted in type-ahead */
+	featured?: string[];
+	/** Boosted in type-ahead */
+	boosted?: string[];
+	/** Never suggested nor shown on the help page */
+	exclude?: string[];
+}
+
 export interface Site {
 	name: string;
 	searchSite?: string;
@@ -60,6 +76,7 @@ export interface Site {
 		featuredSearches?: FeaturedSearchConfig[];
 		featuredSearches2?: FeaturedSearchConfig[];
 		featuredCategories?: FeaturedCategoryConfig[];
+		filters?: FiltersConfig;
 		articles?: {
 			about?: {
 				articleBodyByLang?: Record<LocaleCode, string>;
