@@ -437,7 +437,7 @@
 			<!-- card actions -->
 			<ResourceCardActions {item} {id} {variant} />
 		{/if}
-		{#if item._debug}
+		{#if item._debug && !galleryCard}
 			<!-- debug -->
 			<SearchItemDebug debugInfo={item._debug} />
 		{/if}
@@ -503,8 +503,7 @@
 				'select'
 				'content'
 				'footer'
-				'actions'
-				'debug';
+				'actions';
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {
