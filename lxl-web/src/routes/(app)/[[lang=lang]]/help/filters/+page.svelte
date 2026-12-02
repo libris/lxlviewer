@@ -2,6 +2,7 @@
 	import getPageTitle from '#lib/utils/getPageTitle.js';
 	import Meta from '#lib/components/Meta.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
+	import MarkdownContent from '#lib/components/MarkdownContent.svelte';
 	import { page } from '$app/state';
 	import { toQueryKey } from '#lib/utils/qualifierKey.js';
 	import { getSearchContext } from '#lib/contexts/search.js';
@@ -106,7 +107,12 @@
 	>
 		<div class="max-w-8xl mx-auto w-full py-3 @sm:py-6">
 			<div class="max-ch-text">
-				{#if data.locale === 'en'}
+				{#if data.overrideHelpHtml}
+					<MarkdownContent>
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+						{@html data.overrideHelpHtml}
+					</MarkdownContent>
+				{:else if data.locale === 'en'}
 					<EnContent />
 				{:else}
 					<SvContent />

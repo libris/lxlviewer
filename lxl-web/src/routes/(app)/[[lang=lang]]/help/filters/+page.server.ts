@@ -1,4 +1,10 @@
-import { getSupportedLocale, type LocaleCode, otherLocales } from '#lib/i18n/locales.js';
+import {
+	defaultLocale,
+	getSupportedLocale,
+	type LocaleCode,
+	otherLocales
+} from '#lib/i18n/locales.js';
+import { markdownToHtml } from '#lib/utils/htmlFromMarkdown.server.js';
 import { type Data, type FramedData, JsonLd, LensType } from '#lib/types/xl.js';
 import { getFilterKey, getHelpFilterGroups } from '#lib/utils/getQualifierSuggestions.server.js';
 import { asArray, toString } from '#lib/utils/misc.js';
@@ -20,8 +26,13 @@ export async function load({ locals, params }) {
 		label: locals.display.getTranslated(group, 'label', locale),
 		filterGroupDescription: locals.display.getTranslated(group, 'ls:filterGroupDescription', locale)
 	}));
+	const siteHelp = locals.site?.configuration?.articles?.helpFilters?.articleBodyByLang;
+	const siteHelpMd = siteHelp?.[locale] ?? siteHelp?.[defaultLocale];
+
 	return {
-		filterGroups: filterGroups
+		locale,
+		filterGroups: filterGroups,
+		overrideHelpHtml: siteHelpMd ? markdownToHtml(siteHelpMd) : null
 	};
 }
 

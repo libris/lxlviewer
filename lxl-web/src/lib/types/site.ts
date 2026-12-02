@@ -84,6 +84,9 @@ export interface Site {
 			help?: {
 				articleBodyByLang?: Record<LocaleCode, string>;
 			};
+			helpFilters?: {
+				articleBodyByLang?: Record<LocaleCode, string>;
+			};
 		};
 	};
 }
