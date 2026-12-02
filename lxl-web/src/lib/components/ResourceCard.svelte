@@ -245,6 +245,7 @@
 		class={[
 			'resource-card grid w-full gap-x-4 transition-colors print:break-inside-avoid',
 			variant,
+			!page.data.features.resourceImages && 'no-image',
 			variant === 'default' && 'p-3',
 			selectable && 'selectable'
 		]}
@@ -514,6 +515,10 @@
 			&:has(.instances-years) .select-type-str + .divider {
 				display: none;
 			}
+		}
+
+		&.no-image {
+			grid-template-columns: 0 1fr auto;
 		}
 	}
 

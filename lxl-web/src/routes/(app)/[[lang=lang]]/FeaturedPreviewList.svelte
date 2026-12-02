@@ -141,6 +141,7 @@
 		{fadeInImages}
 		bind:listElement
 		headingElement={HeadingElem.H3}
+		allowImage={showResourceImages}
 	/>
 </div>
 

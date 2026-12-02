@@ -22,6 +22,7 @@
 		listElement?: HTMLUListElement | undefined;
 		suppressProperty?: string[];
 		headingElement?: HeadingElem;
+		allowImage?: boolean;
 	};
 
 	let {
@@ -38,7 +39,8 @@
 		fadeInImages = false,
 		listElement = $bindable(),
 		suppressProperty = undefined,
-		headingElement = HeadingElem.H2
+		headingElement = HeadingElem.H2,
+		allowImage = true
 	}: Props = $props();
 
 	const SCROLL_AMOUNT = 0.85;
@@ -127,6 +129,7 @@
 						highPriorityImage={typeof lazyImagesAfterIndex === 'number' &&
 							index <= lazyImagesAfterIndex}
 						fadeInImage={fadeInImages}
+						{allowImage}
 					/>
 				</li>
 			{/each}
@@ -185,6 +188,7 @@
 					highPriorityImage={typeof lazyImagesAfterIndex === 'number' &&
 						index <= lazyImagesAfterIndex}
 					fadeInImage={fadeInImages}
+					{allowImage}
 				/>
 			</li>
 		{/each}
