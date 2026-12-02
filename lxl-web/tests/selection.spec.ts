@@ -5,7 +5,7 @@ const SEARCH_URL = '/find?_q=vinter&_limit=20&_offset=0&_sort=&_spell=true&_curs
 const selectionModeSwitch = (page: Page) => page.getByRole('switch', { name: 'Välj flera' });
 const selectionIndicator = (page: Page) => page.getByTestId('toggle-trailing-pane-btn');
 const trailingPane = (page: Page) => page.locator('aside#trailing-pane');
-const searchCards = (page: Page) => page.getByTestId('search-card');
+const searchCards = (page: Page) => page.getByTestId('resource-card');
 const selectAllCheckbox = (page: Page) => page.locator('#select-all-page-results');
 const hideTrailingPaneButton = (page: Page) => page.locator('#collapse-trailing-pane-btn');
 const resourceAddButton = (page: Page) => page.getByRole('switch', { name: 'Lägg till i urval' });
@@ -150,7 +150,7 @@ test('Selection interface displays the selections', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Redigera urval' })).toBeVisible();
 	await page.getByRole('tab', { name: 'Redigera urval' }).click();
 
-	const selections = page.locator('#trailing-pane .search-card');
+	const selections = page.locator('#trailing-pane .resource-card');
 	await expect(selections).toHaveCount(2);
 });
 
@@ -164,7 +164,7 @@ test('Selection can be deselected from the interface', async ({ page }) => {
 	await expect(page.getByRole('tab', { name: 'Redigera urval' })).toBeVisible();
 	await page.getByRole('tab', { name: 'Redigera urval' }).click();
 
-	const firstCheckbox = page.locator('#trailing-pane .search-card').getByRole('checkbox').first();
+	const firstCheckbox = page.locator('#trailing-pane .resource-card').getByRole('checkbox').first();
 
 	await firstCheckbox.click();
 

@@ -238,6 +238,11 @@ export default {
 		yearAsc: 'Äldst först',
 		yearDesc: 'Nyast först'
 	},
+	viewMode: {
+		label: 'Visningsläge',
+		default: 'Standardvy',
+		gallery: 'Gallerivy'
+	},
 	errors: {
 		somethingWentWrong: 'Något gick fel',
 		notAvailable: 'Information saknas',

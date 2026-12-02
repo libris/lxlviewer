@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import SearchResultItem from '#lib/components/SearchResultItem.svelte';
+	import ResourceCard from '#lib/components/ResourceCard.svelte';
 	import { HeadingElem } from '#lib/types/decoratedData.js';
 	import type { SearchResultItem as SearchResultItemType } from '#lib/types/search.js';
 	import { onMount, type Snippet } from 'svelte';
@@ -22,6 +22,7 @@
 		listElement?: HTMLUListElement | undefined;
 		suppressProperty?: string[];
 		headingElement?: HeadingElem;
+		allowImage?: boolean;
 	};
 
 	let {
@@ -38,7 +39,8 @@
 		fadeInImages = false,
 		listElement = $bindable(),
 		suppressProperty = undefined,
-		headingElement = HeadingElem.H2
+		headingElement = HeadingElem.H2,
+		allowImage = true
 	}: Props = $props();
 
 	const SCROLL_AMOUNT = 0.85;
@@ -117,14 +119,17 @@
 		>
 			{#each items as item, index (item['@id'])}
 				<li class="@container overflow-x-hidden">
-					<SearchResultItem
-						data={item}
+					<ResourceCard
+						variant="gallery"
+						{item}
+						{headingElement}
+						allowActions={false}
+						{suppressProperty}
 						lazyImage={typeof lazyImagesAfterIndex === 'number' && index > lazyImagesAfterIndex}
-						fadeInImage={fadeInImages}
 						highPriorityImage={typeof lazyImagesAfterIndex === 'number' &&
 							index <= lazyImagesAfterIndex}
-						{suppressProperty}
-						{headingElement}
+						fadeInImage={fadeInImages}
+						{allowImage}
 					/>
 				</li>
 			{/each}
@@ -173,15 +178,17 @@
 	>
 		{#each items as item, index (item['@id'])}
 			<li class="@container">
-				<SearchResultItem
-					data={item}
+				<ResourceCard
+					variant="gallery"
+					{item}
+					{headingElement}
+					allowActions={false}
+					{aspectRatio}
 					lazyImage={typeof lazyImagesAfterIndex === 'number' && index > lazyImagesAfterIndex}
-					fadeInImage={fadeInImages}
 					highPriorityImage={typeof lazyImagesAfterIndex === 'number' &&
 						index <= lazyImagesAfterIndex}
-					{suppressProperty}
-					aspectRatio={aspectRatio === 'landscape' ? 'video' : 'square'}
-					{headingElement}
+					fadeInImage={fadeInImages}
+					{allowImage}
 				/>
 			</li>
 		{/each}
@@ -218,6 +225,11 @@
 				}
 			}
 
+			& :global(.resource-image) {
+				background-color: var(--color-neutral-100);
+				padding: calc(var(--spacing) * 3);
+			}
+
 			& :global(.resource-link:hover .resource-image) {
 				& :global(> *) {
 					@apply scale-105;
@@ -226,10 +238,6 @@
 					filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.175));
 				}
 			}
-		}
-		& :global(.person-extra),
-		& :global(.contribution-role) {
-			display: none;
 		}
 
 		& > ul {

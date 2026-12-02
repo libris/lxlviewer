@@ -310,6 +310,8 @@
 							type="grid"
 							placeholderCount={4}
 							lazyload="intersection"
+							showResourceImages={page.data.features.resourceImages &&
+								page.data.features.resourceImagesHorizontal}
 						/>
 					{/each}
 					<div class="mt-8 text-center">
