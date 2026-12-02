@@ -225,6 +225,11 @@
 				}
 			}
 
+			& :global(.resource-image) {
+				background-color: var(--color-neutral-100);
+				padding: calc(var(--spacing) * 3);
+			}
+
 			& :global(.resource-link:hover .resource-image) {
 				& :global(> *) {
 					@apply scale-105;

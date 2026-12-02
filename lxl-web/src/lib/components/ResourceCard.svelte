@@ -165,8 +165,7 @@
 	<div
 		class={[
 			'resource-image mx-auto mb-2 flex w-full items-end justify-center',
-			aspectRatio === 'square' && 'aspect-square rounded-lg',
-			fadeInImage && 'bg-neutral-100 p-3'
+			aspectRatio === 'square' && 'aspect-square rounded-lg'
 		]}
 	>
 		{#if item.image}
