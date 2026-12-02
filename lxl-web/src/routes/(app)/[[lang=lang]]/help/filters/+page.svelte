@@ -3,6 +3,7 @@
 	import Meta from '#lib/components/Meta.svelte';
 	import TableOfContents from '#lib/components/TableOfContents.svelte';
 	import { page } from '$app/state';
+	import { toQueryKey } from '#lib/utils/qualifierKey.js';
 	import { getSearchContext } from '#lib/contexts/search.js';
 	import { getUserSettings } from '#lib/contexts/userSettings.js';
 	import SvContent from './sv.md';
@@ -71,7 +72,7 @@
 		const superSearch = searchContext.superSearch;
 		if (superSearch) {
 			const query = superSearch.getQuery();
-			const insert = query + ` ${key}:()`;
+			const insert = query + ` ${toQueryKey(key)}:()`;
 			superSearch?.dispatchChange({
 				change: { from: 0, to: query.length, insert },
 				selection: {

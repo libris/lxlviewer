@@ -277,8 +277,10 @@ export interface QualifierSuggestion {
 }
 
 export enum QualifierSuggestionShowIn {
-	suggested,
-	showMore,
+	/** shown before typing and boosted in type-ahead */
+	featured,
+	/** boosted in type-ahead */
+	boosted,
 	reference
 }
 

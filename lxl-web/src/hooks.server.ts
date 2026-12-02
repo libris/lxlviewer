@@ -6,7 +6,7 @@ import { DEFAULT_SITE_ID, normalizeHost, type SiteConfig } from './env.js';
 import { defaultLocale, Locales } from '#lib/i18n/locales.js';
 import { DERIVED_LENSES } from '#lib/types/display.js';
 import type { QualifierSuggestion2 } from '#lib/types/search.js';
-import type { Site } from '#lib/types/site.js';
+import type { FiltersConfig, Site } from '#lib/types/site.js';
 import {
 	DebugFlags,
 	type MyLibrariesType,
@@ -27,19 +27,34 @@ import { updateSettings } from '#lib/utils/userSettings.svelte.js';
 import { JsonLd } from '#lib/types/xl.js';
 
 type QualifierSuggestionsByLocale = Record<keyof typeof Locales, QualifierSuggestion2[]>;
-type Util = [VocabUtil, DisplayUtil, QualifierSuggestionsByLocale];
+type Util = [VocabUtil, DisplayUtil];
 let utilCache: Promise<Util> | undefined;
 const subsiteCache: Record<string, Promise<Site>> = {};
+// keyed by searchSite, or DEFAULT_SITE_ID when using the default site configuration
+const qualifierSuggestionsCache = new Map<string, QualifierSuggestionsByLocale>();
 
 // Warm up caches immediately on startup instead of waiting for a request
 export const init: ServerInit = async () => {
 	try {
-		const [, displayUtil] = await loadUtilCached();
+		const [vocabUtil, displayUtil] = await loadUtilCached();
 		startRefreshLibraries(displayUtil, defaultLocale);
+
+		getQualifierSuggestionsCached(
+			DEFAULT_SITE_ID,
+			defaultSiteConfiguration.filters,
+			vocabUtil,
+			displayUtil
+		);
 
 		for (const { searchSite } of Object.values(SITES)) {
 			if (searchSite) {
-				await getSiteConfCached(searchSite);
+				const site = await getSiteConfCached(searchSite);
+				getQualifierSuggestionsCached(
+					searchSite,
+					site.configuration?.filters ?? defaultSiteConfiguration.filters,
+					vocabUtil,
+					displayUtil
+				);
 			}
 		}
 	} catch (err) {
@@ -49,7 +64,7 @@ export const init: ServerInit = async () => {
 };
 
 export const handle = async ({ event, resolve }) => {
-	const [vocabUtil, displayUtil, qualifierSuggestionsByLocale] = await loadUtilCached();
+	const [vocabUtil, displayUtil] = await loadUtilCached();
 
 	// Fallback in case startup init failed. No-op if refresh already started.
 	startRefreshLibraries(displayUtil, defaultLocale);
@@ -71,6 +86,15 @@ export const handle = async ({ event, resolve }) => {
 	if (site) {
 		event.locals.site = site;
 	}
+
+	const filters = site?.configuration?.filters ?? defaultSiteConfiguration.filters;
+	event.locals.filters = filters;
+	event.locals.qualifierSuggestionsByLocale = getQualifierSuggestionsCached(
+		site?.searchSite ?? DEFAULT_SITE_ID,
+		filters,
+		vocabUtil,
+		displayUtil
+	);
 
 	// Parse & return settings cookie
 	let userSettings: UserSettings = {};
@@ -205,8 +229,6 @@ export const handle = async ({ event, resolve }) => {
 	const subsetMapping = await getSubsetMapping(_r, event.locals, lang);
 	event.locals.subsetMapping = subsetMapping;
 
-	event.locals.qualifierSuggestionsByLocale = qualifierSuggestionsByLocale;
-
 	if (redirectHome) {
 		const path = lang === defaultLocale ? '/' : '/' + lang;
 		const query = _r ? '?_r=' + _r : '';
@@ -280,13 +302,25 @@ async function loadUtil(): Promise<Util> {
 
 	DERIVED_LENSES.forEach((l) => displayUtil.registerDerivedLens(l));
 
-	const qualifierSuggestionsByLocale = {} as QualifierSuggestionsByLocale;
-	(Object.keys(Locales) as Array<keyof typeof Locales>).forEach((locale) => {
-		qualifierSuggestionsByLocale[locale] = getQualifierSuggestions(locale, vocabUtil, displayUtil);
-	});
-	console.info('Loaded qualifierSuggestionsByLocale');
+	return [vocabUtil, displayUtil];
+}
 
-	return [vocabUtil, displayUtil, qualifierSuggestionsByLocale];
+function getQualifierSuggestionsCached(
+	cacheKey: string,
+	filters: FiltersConfig,
+	vocabUtil: VocabUtil,
+	displayUtil: DisplayUtil
+): QualifierSuggestionsByLocale {
+	let suggestions = qualifierSuggestionsCache.get(cacheKey);
+	if (!suggestions) {
+		suggestions = {} as QualifierSuggestionsByLocale;
+		for (const locale of Object.keys(Locales) as Array<keyof typeof Locales>) {
+			suggestions[locale] = getQualifierSuggestions(locale, vocabUtil, displayUtil, filters);
+		}
+		qualifierSuggestionsCache.set(cacheKey, suggestions);
+		console.info(`Loaded qualifier suggestions for ${cacheKey}`);
+	}
+	return suggestions;
 }
 
 function resolveSiteConfig(event: RequestEvent): SiteConfig {

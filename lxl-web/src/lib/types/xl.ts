@@ -71,7 +71,6 @@ export enum Platform {
 	preferLike = 'preferLike',
 	composite = 'https://id.kb.se/ns/librissearch/composite',
 	merged = 'https://id.kb.se/ns/librissearch/merged',
-	filters = 'https://id.kb.se/ns/librissearch/filters',
 	meta = 'meta'
 }
 

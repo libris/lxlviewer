@@ -28,6 +28,7 @@ declare global {
 			siteConfig: import('./env.js').SiteConfig;
 			site?: Site;
 			subsetMapping?: DisplayMapping[];
+			filters: import('#lib/types/site.js').FiltersConfig;
 			qualifierSuggestionsByLocale: Record<
 				import('#lib/i18n/locales.js').LocaleCode,
 				QualifierSuggestion2[]
