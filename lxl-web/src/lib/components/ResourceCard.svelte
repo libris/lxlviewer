@@ -332,7 +332,7 @@
 						/>
 					</p>
 				{/if}
-				{#if item['_workTitle2'] && isResourceNode(item['_workTitle2'])}
+				{#if item['_workTitle2'] && isResourceNode(item['_workTitle2']) && !galleryCard}
 					<!-- work title 2 -->
 					<p class="card-header-extra">
 						<DecoratedData2
