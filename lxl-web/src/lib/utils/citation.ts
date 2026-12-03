@@ -9,7 +9,7 @@ import type { ModalContext } from '#lib/contexts/modal.svelte.js';
 export const availableFormats = {
 	chicago: {
 		name: 'Chicago',
-		fullName: 'Chicago (17th edition author-date)'
+		fullName: 'Chicago (18th edition author-date)'
 	},
 	mla: {
 		name: 'MLA',
