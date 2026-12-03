@@ -181,7 +181,7 @@
 		{@render node(data, parent)}
 		<!-- suppress -->
 	{:else if prop && suppressProperty?.includes(prop)}
-		<!-- path mathes suppress - render with subpath -->
+		<!-- prop mathes suppress path - continue with subpath -->
 	{:else if prop && suppressProperty?.some((p) => p.startsWith(`${prop}.`))}
 		{const suppressPropertyStripped = suppressProperty.map((p) =>
 			p.startsWith(`${prop}.`) ? p.slice(prop.length + 1) : p
