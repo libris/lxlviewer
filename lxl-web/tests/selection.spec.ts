@@ -244,3 +244,17 @@ test('Selection survives navigation from search results to a resource page', asy
 	await expect(selectionIndicator(page).nth(1)).toBeVisible();
 	await expect(selectionIndicator(page).nth(1)).toHaveText(`${2}`);
 });
+
+test('Toggling on and off selection mode does not clear selection', async ({ page }) => {
+	await gotoSearchResults(page);
+	await enableSelectionMode(page);
+
+	await searchCards(page).nth(1).getByRole('checkbox').check();
+	await searchCards(page).nth(2).getByRole('checkbox').check();
+	await hideTrailingPaneButton(page).click();
+
+	await selectionModeSwitch(page).click();
+	await expect(selectionIndicator(page)).not.toBeVisible();
+	await enableSelectionMode(page);
+	await expectSelectionCount(page, 2);
+});

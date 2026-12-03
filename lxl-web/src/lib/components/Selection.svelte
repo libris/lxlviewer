@@ -39,18 +39,31 @@
 		const format = (event.currentTarget as HTMLSelectElement).value as AvailableCitationFormat;
 		userSettings.saveSelectedCitationFormat(format);
 	}
+
+	async function applyReview(event: SubmitEvent, workId: string) {
+		event.preventDefault();
+
+		const form = event.currentTarget as HTMLFormElement;
+		const replacementId = new FormData(form).get(`review-radio-${workId}`);
+
+		if (typeof replacementId !== 'string' || replacementId === workId) return;
+
+		selection.remove(workId);
+		await selection.add(replacementId);
+	}
 </script>
 
-{#snippet checkbox(item: ReviewItem | ReviewItem['instances'][number])}
+{#snippet radio(item: ReviewItem | ReviewItem['instances'][number], work: ReviewItem)}
 	{const checked = $derived(selection.isSelected(item.id))}
 	<input
 		class="mr-1"
-		type="checkbox"
-		id={`review-checkbox-${item.id}`}
+		name={`review-radio-${work.id}`}
+		type="radio"
+		id={`review-radio-${item.id}`}
+		value={item.id}
 		{checked}
-		onchange={() => selection.toggle(item.id)}
 	/>
-	<label for={`review-checkbox-${item.id}`}>{item.str}</label>
+	<label for={`review-radio-${item.id}`}>{item.str}</label>
 {/snippet}
 
 {#snippet skeleton()}
@@ -91,14 +104,19 @@
 									<IconChevron />
 								</span>
 							</summary>
-							<ul class="mt-2 flex flex-col">
-								<li class="ml-1 py-1">{@render checkbox(item)}</li>
-								{#each item.instances as instance (instance.id)}
-									<li class="ml-2 pl-2 py-1 border-l border-l-severe-100">
-										{@render checkbox(instance)}
-									</li>
-								{/each}
-							</ul>
+							<form onsubmit={(event) => applyReview(event, item.id)}>
+								<ul class="mt-2 flex flex-col">
+									<li class="ml-1 py-1">{@render radio(item, item)}</li>
+									{#each item.instances as instance (instance.id)}
+										<li class="ml-2 pl-2 py-1 border-l border-l-severe-100">
+											{@render radio(instance, item)}
+										</li>
+									{/each}
+								</ul>
+								<button class="btn btn-primary review-apply-btn mt-2" type="submit">
+									{page.data.t('selection.apply')}
+								</button>
+							</form>
 						</details>
 					{/each}
 				</details>
@@ -181,5 +199,9 @@
 		& .chevron {
 			rotate: 180deg;
 		}
+	}
+
+	.review-apply-btn:not([disabled]):not(:hover) {
+		background-color: var(--color-page);
 	}
 </style>
