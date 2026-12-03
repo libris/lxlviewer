@@ -22,6 +22,7 @@
 	} from '#lib/utils/resourceData.js';
 	import { relativizeUrl, trimSlashes } from '#lib/utils/http.js';
 	import { getSupportedLocale } from '#lib/i18n/locales.js';
+	import DecoratedData2 from '#lib/components/DecoratedData2.svelte';
 
 	type Parent = Elem | undefined;
 	type Node = ResourceNode | PropertyNode | HtmlNode;
@@ -180,6 +181,23 @@
 		{@render node(data, parent)}
 		<!-- suppress -->
 	{:else if prop && suppressProperty?.includes(prop)}
+		<!-- prop mathes suppress path - continue with subpath -->
+	{:else if prop && suppressProperty?.some((p) => p.startsWith(`${prop}.`))}
+		{const suppressPropertyStripped = suppressProperty.map((p) =>
+			p.startsWith(`${prop}.`) ? p.slice(prop.length + 1) : p
+		)}
+		<DecoratedData2
+			{data}
+			{showLabels}
+			{allowLinks}
+			{parent}
+			{block}
+			skipOuter={false}
+			{allowPopovers}
+			{allowFindLinks}
+			{limit}
+			suppressProperty={suppressPropertyStripped}
+		/>
 		<!-- html -->
 	{:else if isPropertyNode(data) && isHtmlNode(data[Fmt.VALUE])}
 		{@render html(data[Fmt.VALUE])}
