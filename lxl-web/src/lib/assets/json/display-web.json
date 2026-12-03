@@ -245,9 +245,7 @@
 						"isPartOf",
 						"isDefinedBy",
 						{
-							"alternateProperties": [
-								{ "subPropertyOf": "category", "range": "https://id.kb.se/term/swepub/HostType" }
-							]
+							"alternateProperties": [{ "subPropertyOf": "category", "range": "swepub:HostType" }]
 						}
 					]
 				},
@@ -2254,7 +2252,7 @@
 		"HostType-format": {
 			"@id": "HostType-format",
 			"@type": "fresnel:Format",
-			"fresnel:classFormatDomain": ["https://id.kb.se/term/swepub/HostType"],
+			"fresnel:classFormatDomain": ["swepub:HostType"],
 			"fresnel:resourceFormat": {
 				"fresnel:contentBefore": "(",
 				"fresnel:contentAfter": ")"
