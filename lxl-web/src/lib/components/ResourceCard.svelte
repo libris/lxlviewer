@@ -360,7 +360,11 @@
 							narrower: 5,
 							identifiedBy: 3
 						}}
-						suppressProperty={['isPartOf.identifiedBy', ...(suppressProperty || [])]}
+						suppressProperty={[
+							'isPartOf.identifiedBy',
+							'isPartOf.publication',
+							...(suppressProperty || [])
+						]}
 						allowLinks={true}
 						{allowPopovers}
 						parent={Elem.Div}
