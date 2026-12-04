@@ -21,12 +21,17 @@ export type UserSettings = {
 		width?: number;
 		open?: boolean;
 	};
-	selectedCitationFormat?: AvailableCitationFormat | 'all';
+	selectedCitationFormat?: AvailableCitationFormat;
 	trailingPane?: {
 		width?: number;
+		open?: boolean;
 	};
 	debug?: DebugFlags[];
 	prefersNearMe?: boolean;
+	selectableResults?: boolean;
+	showSearchPaths?: boolean;
+	showQueryCodes?: boolean;
+	viewMode?: ViewMode;
 };
 
 export enum DebugFlags {
@@ -36,3 +41,5 @@ export enum DebugFlags {
 export enum SettingsParams {
 	favouriteLibraries = 'favouriteLibraries'
 }
+
+export type ViewMode = 'default' | 'gallery';

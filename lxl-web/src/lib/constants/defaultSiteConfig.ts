@@ -5,6 +5,7 @@ import type {
 	FeaturedCategoryConfig,
 	FeaturedSearchConfig,
 	Features,
+	FiltersConfig,
 	FooterSection,
 	Site
 } from '#lib/types/site.js';
@@ -19,6 +20,7 @@ interface DefaultSiteConfiguration extends NonNullable<Site['configuration']> {
 	featuredSearches: FeaturedSearchConfig[];
 	featuredSearches2: FeaturedSearchConfig[];
 	featuredCategories: FeaturedCategoryConfig[];
+	filters: FiltersConfig;
 }
 
 export const defaultSiteConfiguration: DefaultSiteConfiguration = JSON.parse(

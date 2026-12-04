@@ -73,6 +73,21 @@
 				"href": "https://www.kb.se/for-bibliotekssektorn/tjanster-och-verktyg/arbeta-med-libris/fragor-och-svar-om-libris-nya-soktjanst.html"
 			}
 		],
+		"filters": {
+			"help": "https://id.kb.se/ns/librissearch/filters",
+			"onlySuggestFromHelp": false,
+			"featured": [
+				"contributor",
+				"title",
+				"language",
+				"yearPublished",
+				"workCategory",
+				"subject",
+				"originalLanguage"
+			],
+			"boosted": ["translator", "publisher", "library"],
+			"exclude": ["swepub:funder", "swepub:contentType"]
+		},
 		"featuredSearches": [
 			{
 				"headingByLang": {
@@ -92,7 +107,7 @@
 				"previewParams": {
 					"_q": "language:\"lang:swe\" category:\"saogf:Sk%C3%B6nlitteratur\" instanceType:PhysicalResource excludePreliminary existsImage NOT (instanceCategory:\"https://id.kb.se/term/saobf/Braille\" meta.@type:(VirtualRecord))",
 					"_limit": 20,
-					"_sort": "-@reverse.instanceOf.publication.librissearch:year"
+					"_sort": "-yearPublished"
 				}
 			},
 			{
@@ -110,7 +125,7 @@
 				"previewParams": {
 					"_q": "workCategory:\"saogf:Avhandlingar\" existsImage",
 					"_limit": 20,
-					"_sort": "-@reverse.instanceOf.publication.librissearch:year"
+					"_sort": "-yearPublished"
 				}
 			}
 		],
@@ -152,7 +167,7 @@
 				"previewParams": {
 					"_q": "category:\"saogf:Facklitteratur\" yearPublished:-2026 existsImage NOT (instanceCategory:\"https://id.kb.se/term/saobf/Braille\" meta.@type:(VirtualRecord))",
 					"_limit": 20,
-					"_sort": "-@reverse.instanceOf.publication.librissearch:year"
+					"_sort": "-yearPublished"
 				}
 			}
 		],

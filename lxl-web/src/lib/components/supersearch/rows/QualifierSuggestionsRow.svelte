@@ -2,12 +2,13 @@
 	import { PUBLIC_DEBUG_SUPERSEARCH } from '$app/env/public';
 	import { lxlQueryLanguage } from 'codemirror-lang-lxlquery';
 	import { getSearchContext } from '#lib/contexts/search.js';
-	import { type QualifierSuggestion2 } from '#lib/types/search.js';
+	import { type QualifierSuggestion2, QualifierSuggestionShowIn } from '#lib/types/search.js';
 	import { getParentNodeByType, type Selection } from 'supersearch';
 	import IconFilter from '~icons/bi/filter';
 	import { page } from '$app/state';
 	import IconArrowUpLeft from '~icons/bi/arrow-up-left';
 	import { resolve } from '$app/paths';
+	import { toQueryKey } from '#lib/utils/qualifierKey.js';
 
 	function debugLog(message: unknown) {
 		if (PUBLIC_DEBUG_SUPERSEARCH && PUBLIC_DEBUG_SUPERSEARCH.toLowerCase() === 'true') {
@@ -98,7 +99,7 @@
 		}
 
 		return qualifierSuggestions
-			.filter((qualifier) => typeof qualifier.showIn === 'number' && qualifier.showIn <= 0)
+			.filter((qualifier) => qualifier.showIn === QualifierSuggestionShowIn.featured)
 			.map((qualifier) => ({ qualifier }));
 	}
 
@@ -135,7 +136,10 @@
 					}
 				}
 				if (partScore) {
-					if (qualifier.showIn === 0 || qualifier.showIn === 1) {
+					if (
+						qualifier.showIn === QualifierSuggestionShowIn.featured ||
+						qualifier.showIn === QualifierSuggestionShowIn.boosted
+					) {
 						partScore += 10;
 					}
 					return {
@@ -160,7 +164,8 @@
 		return haystack.toLowerCase().startsWith(needle);
 	}
 
-	function addQualifierKey(qualifierKey: string, replaceSelection?: { from: number; to: number }) {
+	function addQualifierKey(key: string, replaceSelection?: { from: number; to: number }) {
+		const qualifierKey = toQueryKey(key);
 		const superSearch = searchContext.superSearch;
 		if (!superSearch) {
 			return;

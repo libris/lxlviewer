@@ -13,17 +13,21 @@
 		{ value: `_sortKeyByLang.${page.data.locale}`, label: page.data.t('sort.alphaAsc') },
 		{ value: `-_sortKeyByLang.${page.data.locale}`, label: page.data.t('sort.alphaDesc') },
 		{
-			value: '-@reverse.instanceOf.publication.librissearch:year',
+			value: '-yearPublished',
 			label: page.data.t('sort.publicationDesc')
 		},
 		{
-			value: '@reverse.instanceOf.publication.librissearch:year',
+			value: 'yearPublished',
 			label: page.data.t('sort.publicationAsc')
 		},
-		{
-			value: '-reverseLinks.totalItemsByRelation.itemOf.instanceOf',
-			label: page.data.t('sort.holdingsDesc')
-		}
+		...(page.data.features.holdings
+			? [
+					{
+						value: '-reverseLinks.totalItemsByRelation.itemOf.instanceOf',
+						label: page.data.t('sort.holdingsDesc')
+					}
+				]
+			: [])
 	]);
 
 	function handleSortChange(e: Event) {
@@ -41,7 +45,7 @@
 </script>
 
 <div class="sort-select flex gap-2 items-center" data-testid="sort-select">
-	<label for="search-sort" class="text-xs">
+	<label for="search-sort" class="text-xs sr-only @3xl/content:not-sr-only">
 		{page.data.t('sort.sort')}:
 	</label>
 	<div class="relative">
@@ -51,7 +55,7 @@
 		<select
 			id="search-sort"
 			bind:value={sortOrder}
-			class="btn btn-primary w-px sm:w-auto"
+			class="btn btn-primary w-px @lg/content:w-auto appearance-none px-8"
 			form="search-form"
 			onchange={handleSortChange}
 		>
@@ -64,10 +68,3 @@
 		</span>
 	</div>
 </div>
-
-<style>
-	.sort-select select {
-		appearance: none;
-		padding-inline: calc(var(--spacing) * 8);
-	}
-</style>

@@ -1,14 +1,15 @@
 import { Cite, plugins } from '@citation-js/core';
 import { goto, preloadData } from '$app/navigation';
 import { SvelteURLSearchParams } from 'svelte/reactivity';
-import type { CSLJSON, AvailableCitationFormat } from '#lib/types/citation.js';
 import type { LocaleCode } from '#lib/i18n/locales.js';
 import type { ReadonlyURL } from '$app/state';
+import type { CSLJSON, AvailableCitationFormat, CitationFormat } from '#lib/types/citation.js';
+import type { ModalContext } from '#lib/contexts/modal.svelte.js';
 
 export const availableFormats = {
 	chicago: {
 		name: 'Chicago',
-		fullName: 'Chicago (17th edition author-date)'
+		fullName: 'Chicago (18th edition author-date)'
 	},
 	mla: {
 		name: 'MLA',
@@ -28,7 +29,7 @@ export const availableFormats = {
 	},
 	elsevier_vancouver: {
 		name: 'Vancouver',
-		fullName: 'Elsevier - NLM/Vancouver (name-year)'
+		fullName: 'Vancouver (Elsevier name-year)'
 	},
 	ris: {
 		name: 'RIS',
@@ -58,6 +59,14 @@ export async function initCite(locale: LocaleCode) {
 
 	function add(data: CSLJSON[]) {
 		cite.add(data);
+	}
+
+	function set(data: CSLJSON[]) {
+		cite.set(data);
+	}
+
+	function reset() {
+		cite.reset();
 	}
 
 	function formatAs(name: AvailableCitationFormat) {
@@ -90,7 +99,7 @@ export async function initCite(locale: LocaleCode) {
 		}
 	}
 
-	return { add, formatAs };
+	return { add, set, formatAs, reset };
 }
 
 // load these resources only if user uses cite functionality
@@ -130,7 +139,7 @@ async function loadCiteResources() {
 	loaded = true;
 }
 
-export function getAvailableFormats() {
+export function getAvailableFormats(): CitationFormat[] {
 	return Object.entries(availableFormats).map(([key, value]) => {
 		return {
 			key: key as AvailableCitationFormat,
@@ -149,8 +158,8 @@ export function getCiteLink(url: ReadonlyURL, value: string) {
 
 export async function handleClickCite(
 	event: MouseEvent & { currentTarget: HTMLAnchorElement },
-	state: object,
-	id: string
+	id: string,
+	modal: ModalContext
 ) {
 	// https://svelte.dev/docs/kit/shallow-routing#Loading-data-for-a-route
 	event.preventDefault();
@@ -158,10 +167,11 @@ export async function handleClickCite(
 	const result = await preloadData(href);
 
 	if (result.type === 'loaded' && result.status === 200) {
-		goto(href, {
-			shallow: true,
+		modal.onOpen({
+			searchParams: {
+				cite: id
+			},
 			state: {
-				...state,
 				citations: await result.data.citations,
 				citationId: id
 			}

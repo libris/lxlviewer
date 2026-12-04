@@ -1,68 +1,39 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { SvelteURLSearchParams } from 'svelte/reactivity';
-	import { afterNavigate, goto } from '$app/navigation';
 	import getPageTitle from '#lib/utils/getPageTitle.js';
 	import getMetaDescription from '#lib/utils/getMetaDescription.js';
 	import { JsonLd } from '#lib/types/xl.js';
-	import { type CitationsType } from '#lib/types/citation.js';
-	import { relativizeUrl, stripAnchor, trimSlashes } from '#lib/utils/http.js';
+	import { Width } from '#lib/types/auxd.js';
+	import { getModalContext } from '#lib/contexts/modal.svelte.js';
+	import { normalizeId } from '#lib/utils/http.js';
+	import { bestSize } from '#lib/utils/auxd.js';
 	import Resource from '#lib/components/Resource.svelte';
 	import Modal from '#lib/components/Modal.svelte';
 	import Meta from '#lib/components/Meta.svelte';
-	import Citations from '#lib/components/Citations.svelte';
 	import HoldingsContent from '#lib/components/HoldingsContent.svelte';
-	import { bestSize } from '#lib/utils/auxd.js';
-	import { Width } from '#lib/types/auxd.js';
-	import SearchCard from '#lib/components/find/SearchCard.svelte';
+	import ResourceCard from '#lib/components/ResourceCard.svelte';
 
 	const { data } = $props();
 
 	const description = $derived(getMetaDescription(data.decoratedData.overview?.[0]));
 	const ogImage = $derived(data.image ? bestSize(data.image, Width.MEDIUM)?.url : undefined);
+	const modal = getModalContext();
 
 	// TODO: Possibly figure out some mapping and set og:type,
 	// see https://ogp.me/#types. Unclear how meaningful this would be.
 
-	let previousURL: URL;
-
-	const holdingsParam = $derived(page.state.holdings || page.url.searchParams.get('holdings'));
+	const holdingsParam = $derived(page.state.holdingId || page.url.searchParams.get('holdings'));
 
 	const modalCard = $derived.by(() => {
 		const instances = data.instances ?? [];
 		const matchingInstance = holdingsParam
 			? instances.find(
-					(instance: { [JsonLd.ID]: string }) =>
-						stripAnchor(trimSlashes(relativizeUrl(instance[JsonLd.ID]))) === holdingsParam
+					(instance: { [JsonLd.ID]: string }) => normalizeId(instance[JsonLd.ID]) === holdingsParam
 				)
 			: undefined;
 
 		return matchingInstance ?? (data.isWork ? data.workCard : instances[0]);
 	});
-
-	afterNavigate(({ to, shallow, type }) => {
-		if (shallow && type === 'goto') return;
-
-		if (to) {
-			previousURL = to.url;
-		}
-	});
-
-	function handleCloseModal(param: string) {
-		if (
-			previousURL &&
-			previousURL.pathname === page.url.pathname &&
-			!previousURL?.searchParams.has(param)
-		) {
-			history.back();
-		} else {
-			const newSearchParams = new SvelteURLSearchParams([
-				...Array.from(page.url.searchParams.entries())
-			]);
-			newSearchParams.delete(param);
-			goto(page.url.pathname + `?${newSearchParams.toString()}`, { replace: true });
-		}
-	}
 </script>
 
 <svelte:head>
@@ -97,30 +68,29 @@
 		holdings={data.holdings}
 		searchResult={data.searchResult}
 		tableOfContents={data.tableOfContents}
-		adjecentSearchResults={page.state.adjecentSearchResults}
+		adjacentSearchResults={page.state.adjacentSearchResults}
 		workCard={data.workCard}
 		isWork={data.isWork}
 	/>
 	{#if holdingsParam}
-		<Modal close={() => handleCloseModal('holdings')}>
+		<Modal close={() => modal.onClose('holdings')}>
 			{#snippet title()}
 				<span>{page.data.t('holdings.findAtLibrary')}</span>
 			{/snippet}
 			<HoldingsContent holdings={data.holdings}>
 				{#snippet card()}
-					<SearchCard item={modalCard} headingIsLink={false} allowPopovers={false} />
+					{#if modalCard}
+						<div class="bg-page rounded-sm border-b border-b-neutral">
+							<ResourceCard
+								item={modalCard}
+								linkToResource={false}
+								allowPopovers={false}
+								allowActions={false}
+							/>
+						</div>
+					{/if}
 				{/snippet}
 			</HoldingsContent>
-		</Modal>
-	{:else if page.state.citations || page.url.searchParams.get('cite')}
-		<Modal close={() => handleCloseModal('cite')}>
-			{#snippet title()}
-				<span>{page.data.t('citations.cite')} {data.title}</span>
-			{/snippet}
-			<Citations
-				citations={(page.state.citations || page.data.citations) as Promise<CitationsType>}
-				id={page.state.citationId || page.url.searchParams.get('cite')}
-			/>
 		</Modal>
 	{/if}
 </div>

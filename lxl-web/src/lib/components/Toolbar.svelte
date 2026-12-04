@@ -26,3 +26,13 @@
 		</div>
 	{/if}
 </div>
+
+<style lang="postcss">
+	@reference "tailwindcss";
+
+	/* sticky toolbar when trailing pane is hidden */
+	:global(.content-wrapper:has(#trailing-pane[inert]) .search-result.selectable .sticky-toolbar) {
+		position: sticky;
+		top: calc(var(--appbar-height) + var(--banner-height));
+	}
+</style>

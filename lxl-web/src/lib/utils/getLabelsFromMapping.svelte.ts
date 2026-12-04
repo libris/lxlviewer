@@ -98,7 +98,9 @@ function iterateMapping(
 }
 
 function getKeyLabelFromList(key: string, suggestion: QualifierSuggestion2[]) {
-	const match = suggestion.find((s) => s.key === key || s.queryCodes.includes(key));
+	// prefixed keys are quoted in the query, e.g. "swepub:contentType"
+	const unquoted = key.replace(/^"(.*)"$/, '$1');
+	const match = suggestion.find((s) => s.key === unquoted || s.queryCodes.includes(unquoted));
 	return match?.label ?? null;
 }
 

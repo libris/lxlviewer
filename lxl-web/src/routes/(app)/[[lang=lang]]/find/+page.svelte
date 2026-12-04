@@ -1,33 +1,33 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
-	import { resolve } from '$app/paths';
-	import { afterNavigate, goto } from '$app/navigation';
-	import { MediaQuery, SvelteURLSearchParams } from 'svelte/reactivity';
 	import type { Facet, SearchResult } from '#lib/types/search.js';
+	import { HeadingElem } from '#lib/types/decoratedData.js';
 	import type { HoldingsData } from '#lib/types/holdings.js';
+	import { getTrailingPaneContext } from '#lib/contexts/trailingPane.svelte.ts';
+	import { getUserSettings } from '#lib/contexts/userSettings.ts';
+	import { getModalContext } from '#lib/contexts/modal.svelte.ts';
+	import getPageTitle from '#lib/utils/getPageTitle.js';
+	import { normalizeId } from '#lib/utils/http.js';
 	import SiteFooter from '../SiteFooter.svelte';
-	import { USE_HOLDING_PANE } from '#lib/constants/panels.js';
-	import { relativizeUrl, stripAnchor, trimSlashes } from '#lib/utils/http.js';
 	import Toolbar from '#lib/components/Toolbar.svelte';
 	import LeadingPane from '#lib/components/find/LeadingPane.svelte';
 	import Filters from '#lib/components/find/Filters.svelte';
 	import SearchResultToolbar from '#lib/components/find/SearchResultToolbar.svelte';
 	import SearchResultInfo from '#lib/components/find/SearchResultInfo.svelte';
-	import SearchCard from '#lib/components/find/SearchCard.svelte';
+	import ResourceCard from '#lib/components/ResourceCard.svelte';
 	import Pagination from '#lib/components/find/Pagination.svelte';
 	import HoldingsContent from '#lib/components/HoldingsContent.svelte';
 	import Spinner from '#lib/components/Spinner.svelte';
-	import TrailingPane from '#lib/components/find/TrailingPane.svelte';
 	import Modal from '#lib/components/Modal.svelte';
 	import Meta from '#lib/components/Meta.svelte';
-	import getPageTitle from '#lib/utils/getPageTitle.js';
-	import { HeadingElem } from '#lib/types/decoratedData.js';
-	import { getUserSettings } from '#lib/contexts/userSettings.ts';
+	import { JsonLd } from '#lib/types/xl.ts';
 
 	const searchResult: SearchResult = $derived(page.data.searchResult);
 	const facets: Promise<Facet[]> = $derived(page.data.facets);
 	const userSettings = getUserSettings();
+	const trailingPane = getTrailingPaneContext();
+	const modal = getModalContext();
 
 	const siteName = $derived(getPageTitle(undefined, page.data.siteName));
 	const searchQuery = $derived(page.url.searchParams.get('q') || page.url.searchParams.get('_q'));
@@ -36,58 +36,34 @@
 			? `${page.data.t('search.searchResults')} ${searchQuery} - ${siteName}`
 			: `${page.data.t('search.searchResults')} - ${siteName}`
 	);
-	const holdings: Promise<HoldingsData> | undefined = $derived(page.data?.holdings);
-	const isSmallScreen = new MediaQuery('max-width: 640px', false);
-	const HoldingsComponent = $derived(
-		USE_HOLDING_PANE ? (isSmallScreen.current ? Modal : TrailingPane) : Modal
+	const holdings: Promise<HoldingsData> | undefined = $derived(
+		page.data?.holdings || page.state.holdings
 	);
-	const holdingsParam = $derived(page.url.searchParams.get('holdings'));
+	const holdingsParam = $derived(page.url.searchParams.get('holdings') || page.state.holdingId);
+
 	const modalCard = $derived(
 		holdingsParam &&
-			searchResult.items.filter(
-				(item) => `${stripAnchor(trimSlashes(relativizeUrl(item['@id'])))}` === holdingsParam
-			)[0]
+			searchResult.items.filter((item) => normalizeId(item[JsonLd.ID]) === holdingsParam)[0]
 	);
 
-	let previousURL: URL;
 	const expandLeadingPaneBtnId = 'expand-leading-pane-btn';
 	const collapseLeadingPaneBtnId = 'collapse-leading-pane-btn';
 
-	afterNavigate(({ from, shallow, type }) => {
-		if (shallow && type === 'goto') return;
+	const offset = $derived(parseInt(page.url.searchParams.get('_offset') || '0'));
+	const viewMode = $derived(userSettings.viewMode || 'default');
+	const isGallery = $derived(viewMode === 'gallery');
 
-		if (from) {
-			previousURL = from.url;
-		}
-	});
-
-	function handleCloseHoldings() {
-		if (
-			previousURL &&
-			previousURL.pathname === page.url.pathname &&
-			!previousURL?.searchParams.has('holdings')
-		) {
-			history.back();
-		} else {
-			const newSearchParams = new SvelteURLSearchParams([
-				...Array.from(page.url.searchParams.entries())
-			]);
-			newSearchParams.delete('holdings');
-			goto(resolve(page.url.pathname + `?${newSearchParams.toString()}`), { replace: true });
-		}
+	function onOpenLeadingPane() {
+		userSettings.openLeadingPane();
+		tick().then(() => {
+			document.getElementById(collapseLeadingPaneBtnId)?.focus();
+		});
 	}
 
 	function onCloseLeadingPane() {
 		userSettings.closeLeadingPane();
 		tick().then(() => {
 			document.getElementById(expandLeadingPaneBtnId)?.focus();
-		});
-	}
-
-	function onOpenLeadingPane() {
-		userSettings.openLeadingPane();
-		tick().then(() => {
-			document.getElementById(collapseLeadingPaneBtnId)?.focus();
 		});
 	}
 </script>
@@ -99,38 +75,48 @@
 <Meta title={page.data.pageTitle} {description} url={page.url.href} {siteName} />
 
 {#if searchResult}
-	<div
-		class={[
-			'search-result flex w-full flex-1',
-			holdings && USE_HOLDING_PANE && 'has-trailing-pane'
-		]}
-	>
+	<div class={['search-result flex w-full flex-1', userSettings.selectableResults && 'selectable']}>
 		<LeadingPane onClose={onCloseLeadingPane} {collapseLeadingPaneBtnId}>
 			<div id="panel-filters" role="tabpanel" aria-labelledby="tab-filters">
 				<Filters {facets} />
 			</div>
 		</LeadingPane>
 		<div class="search-result-content @container/content flex flex-1 flex-col">
-			<div class="flex flex-1 flex-col @5xl/content:flex-row">
-				<div class="flex-1">
+			<div class={['flex flex-1 flex-col', !trailingPane.visible && '@5xl/content:flex-row']}>
+				<div class="flex-1 @container/result">
 					<h1 id="search-results" class="sr-only">{page.data.t('search.searchResults')}</h1>
 					<SearchResultToolbar
 						{searchResult}
 						{expandLeadingPaneBtnId}
 						onOpenPane={onOpenLeadingPane}
 					/>
-					<SearchResultInfo {searchResult} />
+					<SearchResultInfo {searchResult} selectableResults={userSettings.selectableResults} />
 
-					<ol aria-labelledby="search-results" class="flex flex-col">
+					<ol
+						aria-labelledby="search-results"
+						class={[
+							!isGallery && 'flex flex-col',
+							isGallery &&
+								'grid p-4 gap-x-6 gap-y-8 grid-cols-1 lg:p-6 @lg/result:grid-cols-2 @3xl/result:grid-cols-3 @5xl/result:grid-cols-4 @7xl/result:grid-cols-5 @10xl/result:grid-cols-6'
+						]}
+					>
 						{#each searchResult.items as item, index (item['@id'] + index)}
-							<li><SearchCard {item} headingElement={HeadingElem.H2} /></li>
+							<li class={[!isGallery && 'border-t border-t-neutral first:border-t-0']}>
+								<ResourceCard
+									variant={viewMode}
+									{item}
+									headingElement={HeadingElem.H2}
+									itemNo={offset + (index + 1)}
+									selectable={userSettings.selectableResults}
+								/>
+							</li>
 						{/each}
 					</ol>
 					<Pagination data={searchResult} />
 				</div>
-				<!-- placeholder for aside trailing pane -->
-				<div class="search-result-aside min-w-75">
-					<div class="hidden @5xl/content:block">
+				<!-- trailing pane toolbar -->
+				<div class={['search-result-aside min-w-75', isGallery && 'hidden']}>
+					<div class="sticky-toolbar hidden @5xl/content:block">
 						<Toolbar />
 					</div>
 					<div class="aside-content sticky h-px"></div>
@@ -138,8 +124,8 @@
 			</div>
 			<SiteFooter />
 		</div>
-		{#if holdings && holdingsParam}
-			<HoldingsComponent close={handleCloseHoldings}>
+		{#if holdingsParam && holdings}
+			<Modal close={() => modal.onClose('holdings')}>
 				{#snippet title()}
 					<span>{page.data.t('holdings.findAtLibrary')}</span>
 				{/snippet}
@@ -153,32 +139,27 @@
 					<HoldingsContent {holdings}>
 						{#snippet card()}
 							{#if modalCard}
-								<SearchCard item={modalCard} headingIsLink={false} allowPopovers={false} />
+								<div class="bg-page rounded-sm border-b border-b-neutral">
+									<ResourceCard
+										item={modalCard}
+										linkToResource={false}
+										allowActions={false}
+										allowPopovers={false}
+									/>
+								</div>
 							{/if}
 						{/snippet}
 					</HoldingsContent>
 				{:catch err}
 					<p>{err}</p>
 				{/await}
-			</HoldingsComponent>
+			</Modal>
 		{/if}
 	</div>
 {/if}
 
-<style>
+<style lang="postcss">
 	.aside-content {
 		top: calc(var(--appbar-height) + (var(--spacing) * 4));
-	}
-
-	.search-result {
-		&.has-trailing-pane {
-			max-height: calc(100vh - (var(--appbar-height) + var(--banner-height, 0)));
-			overflow: hidden;
-
-			& .search-result-content {
-				overflow-y: auto;
-				scrollbar-width: thin;
-			}
-		}
 	}
 </style>

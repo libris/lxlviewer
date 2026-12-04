@@ -41,6 +41,7 @@
 						"category",
 						"genreForm",
 						"subject",
+						"keyword",
 						"classification",
 						"additionalClassificationDdc",
 						"intendedAudience",
@@ -195,6 +196,12 @@
 						"_find"
 					]
 				},
+				"Contribution": {
+					"@id": "Contribution-chips",
+					"@type": "fresnel:Lens",
+					"classLensDomain": "Contribution",
+					"showProperties": ["agent", "role", "hasAffiliation"]
+				},
 				"Category": {
 					"@id": "Category-chips",
 					"@type": "fresnel:Lens",
@@ -227,6 +234,19 @@
 							]
 						},
 						"_find"
+					]
+				},
+				"Resource": {
+					"@id": "Resource-chips",
+					"@type": "fresnel:Lens",
+					"classLensDomain": "Resource",
+					"showProperties": [
+						{ "alternateProperties": ["title", "prefLabel", "label", "name", "code", "uri"] },
+						"isPartOf",
+						"isDefinedBy",
+						{
+							"alternateProperties": [{ "subPropertyOf": "category", "range": "swepub:HostType" }]
+						}
 					]
 				},
 				"SeriesMembership": {
@@ -288,7 +308,7 @@
 					"@id": "Document-chips",
 					"@type": "fresnel:Lens",
 					"classLensDomain": "Document",
-					"showProperties": ["uri", "marc:publicNote", "appliesTo"]
+					"showProperties": ["uri", "marc:publicNote", "appliesTo", "label", "hasNote"]
 				},
 				"MediaObject": {
 					"@id": "MediaObject-chips",
@@ -466,6 +486,12 @@
 						"lifeSpan"
 					]
 				},
+				"Organization": {
+					"@id": "Organization-chips",
+					"@type": "fresnel:Lens",
+					"classLensDomain": "Organization",
+					"showProperties": ["name", "isPartOf", "marc:subordinateUnit", "_find"]
+				},
 				"Title": {
 					"@id": "Title-chips",
 					"@type": "fresnel:Lens",
@@ -533,6 +559,12 @@
 					"@id": "ToCEntry-chips",
 					"classLensDomain": "ToCEntry",
 					"showProperties": ["label", "responsibilityStatement"]
+				},
+				"CreatorCount": {
+					"@id": "CreatorCount-chips",
+					"@type": "fresnel:Lens",
+					"classLensDomain": "CreatorCount",
+					"showProperties": ["rdf:type", "label"]
 				},
 				"marc:SourceOfDescriptionNote": {
 					"NOTE": "Only visible in cataloging",
@@ -855,7 +887,19 @@
 					"@id": "Instance-web-card-footer",
 					"@type": "fresnel:Lens",
 					"classLensDomain": "Instance",
-					"showProperties": ["editionStatement", "publication", "identifier"]
+					"showProperties": [
+						"editionStatement",
+						{
+							"alternateProperties": [
+								{ "subPropertyOf": "publication", "range": "PrimaryPublication" },
+								"publication",
+								{ "subPropertyOf": "production", "range": "PrimaryProduction" },
+								"production",
+								"manufacture"
+							]
+						},
+						"identifier"
+					]
 				},
 				"Agent": {
 					"@id": "Agent-web-card-footer",
@@ -940,7 +984,7 @@
 					"@id": "Work-web-overview2",
 					"@type": "fresnel:Lens",
 					"classLensDomain": "Work",
-					"showProperties": ["category", "subject", "associatedMedia"]
+					"showProperties": ["category", "subject", "keyword", "associatedMedia"]
 				},
 				"Instance": {
 					"@id": "Instance-web-overview2",
@@ -1075,6 +1119,7 @@
 						"production",
 						"manufacture",
 						"distribution",
+						"swepub:funder",
 						"copyright",
 						"copyrightDate",
 						"projectedProvisionDate",
@@ -1429,6 +1474,17 @@
 				"fresnel:contentLast": ")"
 			}
 		},
+		"Contribution-hasAffiliation-format": {
+			"@id": "Contribution-hasAffiliation-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["Contribution"],
+			"fresnel:propertyFormatDomain": ["hasAffiliation"],
+			"fresnel:propertyStyle": ["contribution-hasAffiliation"],
+			"fresnel:valueFormat": {
+				"fresnel:contentBefore": "; ",
+				"fresnel:contentFirst": ""
+			}
+		},
 		"PrimaryContribution-agent-format": {
 			"@id": "PrimaryContribution-agent-format",
 			"@type": "fresnel:Format",
@@ -1542,7 +1598,7 @@
 		"needs-label-format": {
 			"@id": "needs-label-format",
 			"@type": "fresnel:Format",
-			"fresnel:propertyFormatDomain": ["category", "subject"],
+			"fresnel:propertyFormatDomain": ["category", "subject", "keyword"],
 			"fresnel:propertyStyle": ["label"]
 		},
 		"needs-label-sorted-format": {
@@ -1635,9 +1691,24 @@
 			"@id": "isPartOf-format",
 			"@type": "fresnel:Format",
 			"fresnel:propertyFormatDomain": ["isPartOf"],
-			"fresnel:propertyStyle": ["label", "ul-when-multiple"],
+			"fresnel:propertyStyle": ["label", "ul-when-multiple", "link"],
 			"fresnel:valueFormat": {
 				"fresnel:contentBefore": ""
+			}
+		},
+		"Organization-isPartOf-format": {
+			"@id": "isPartOf-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["Organization"],
+			"fresnel:propertyFormatDomain": ["isPartOf"],
+			"fresnel:propertyStyle": ["label", "ul-when-multiple"],
+			"fresnel:propertyFormat": {
+				"fresnel:contentBefore": ", ",
+				"fresnel:contentFirst": ""
+			},
+			"fresnel:valueFormat": {
+				"fresnel:contentBefore": "/",
+				"fresnel:contentFirst": ""
 			}
 		},
 		"Work-hasPart-format": {
@@ -1717,11 +1788,7 @@
 			"@id": "hasNote-format",
 			"@type": "fresnel:Format",
 			"fresnel:propertyFormatDomain": ["hasNote"],
-			"fresnel:propertyStyle": ["hasNote", "ul"],
-			"fresnel:valueFormat": {
-				"fresnel:contentBefore": "",
-				"fresnel:contentFirst": ""
-			}
+			"fresnel:propertyStyle": ["hasNote", "ul"]
 		},
 		"Classification-format": {
 			"@id": "Classification-format",
@@ -2162,6 +2229,35 @@
 			"fresnel:valueFormat": {
 				"fresnel:contentBefore": ""
 			}
+		},
+		"CreatorCount-label-format": {
+			"@id": "MediaObject-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["CreatorCount"],
+			"fresnel:propertyFormatDomain": ["label"],
+			"fresnel:propertyFormat": {
+				"fresnel:contentBefore": ": ",
+				"fresnel:contentFirst": ""
+			}
+		},
+		"Resource-category-format": {
+			"@id": "Resource-category-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["Resource"],
+			"fresnel:propertyFormatDomain": ["category"],
+			"fresnel:propertyFormat": {
+				"fresnel:contentBefore": " "
+			}
+		},
+		"HostType-format": {
+			"@id": "HostType-format",
+			"@type": "fresnel:Format",
+			"fresnel:classFormatDomain": ["swepub:HostType"],
+			"fresnel:resourceFormat": {
+				"fresnel:contentBefore": "(",
+				"fresnel:contentAfter": ")"
+			},
+			"fresnel:resourceStyle": ["contribution-role lowercase"]
 		},
 		"bibdb:PostalAddress-format": {
 			"@id": "bibdb:PostalAddress-format",

@@ -21,6 +21,21 @@ describe('getLabelsFromMapping', () => {
 		expect(labels.valueLabel).toBe('Svenska');
 	});
 
+	it('finds key label in qualifier suggestions for quoted prefixed keys', () => {
+		const qualifierSuggestions = [
+			{ key: 'swepub:contentType', label: 'innehållsmärkning', queryCodes: [], altLabels: [] }
+		];
+		const labels = getLabelsFromMapping(
+			'"swepub:contentType"',
+			'()',
+			undefined,
+			undefined,
+			qualifierSuggestions
+		);
+		expect(labels.keyLabel).toBe('Innehållsmärkning');
+		expect(labels.invalid).toBe(false);
+	});
+
 	it('it returns undefined values when no correct key match', () => {
 		const labels = getLabelsFromMapping('invalid', 'saogf:Romaner', pageMapping, suggestMapping);
 		expect(labels.keyLabel).toBe(undefined);

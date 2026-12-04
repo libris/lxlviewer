@@ -7,5 +7,5 @@ export const CUSTOM_FACET_SORT = {
 	'librissearch:itemHeldByOrg': 'alpha.asc',
 	'_categoryByCollection.identify': 'alpha.asc'
 };
-export const ACCESS_FILTERS = ['freeOnline', 'alias-myLibraries'];
+export const ACCESS_FILTERS = ['freeOnline', 'openAccess', 'alias-myLibraries'];
 export const MY_LIBRARIES_FILTER_ALIAS = 'alias-myLibraries';

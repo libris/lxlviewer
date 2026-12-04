@@ -277,8 +277,10 @@ export interface QualifierSuggestion {
 }
 
 export enum QualifierSuggestionShowIn {
-	suggested,
-	showMore,
+	/** shown before typing and boosted in type-ahead */
+	featured,
+	/** boosted in type-ahead */
+	boosted,
 	reference
 }
 
@@ -293,7 +295,7 @@ export interface QualifierSuggestion2 {
 export interface QualifierDefinition extends QualifierSuggestion2 {
 	filterDescription?: string;
 	descriptionRemark?: string[];
-	propertyChainAxiom?: PropertyChain[];
+	searchPaths?: PropertyChain[];
 }
 
 export interface QualifierDefinitionGroup {
@@ -303,11 +305,13 @@ export interface QualifierDefinitionGroup {
 }
 
 export interface PropertyChain {
-	label: string;
+	label?: string;
 	path: string;
+	key?: string;
+	children?: PropertyChain[];
 }
 
-export interface AdjecentSearchResult {
+export interface AdjacentSearchResult {
 	[JsonLd.ID]: string;
 	itemOffset: number;
 	itemsPerPage: number;

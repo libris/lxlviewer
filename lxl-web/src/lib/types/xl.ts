@@ -26,6 +26,7 @@ export enum Owl {
 
 export enum Rdfs {
 	RDF_TYPE = 'rdf:type',
+	domain = 'domain',
 	range = 'range',
 	subClassOf = 'subClassOf',
 	subPropertyOf = 'subPropertyOf'
@@ -69,7 +70,7 @@ export enum Platform {
 	impliedByObject = 'impliedByObject',
 	preferLike = 'preferLike',
 	composite = 'https://id.kb.se/ns/librissearch/composite',
-	filters = 'https://id.kb.se/ns/librissearch/filters',
+	merged = 'https://id.kb.se/ns/librissearch/merged',
 	meta = 'meta'
 }
 
@@ -79,7 +80,12 @@ export enum Bibframe {
 	summary = 'summary',
 	tableOfContents = 'tableOfContents',
 	publication = 'publication',
-	instanceOf = 'instanceOf'
+	instanceOf = 'instanceOf',
+	reproductionOf = 'reproductionOf'
+}
+
+export enum Kbv {
+	DigitalResource = 'DigitalResource'
 }
 
 export enum BibDb {
