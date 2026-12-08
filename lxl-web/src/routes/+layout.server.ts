@@ -23,6 +23,12 @@ export async function load({ locals, url, params, cookies }) {
 		: defaultSiteConfiguration.appMenu;
 	const qualifierSuggestions = locals.qualifierSuggestionsByLocale[locale];
 	const matomoId = locals.siteConfig.matomoId;
+	const siteHost = locals.siteConfig.hosts?.[0];
+	const siteBase = siteHost
+		? siteHost.endsWith('.localhost')
+			? `http://${siteHost}${url.port ? `:${url.port}` : ''}`
+			: `https://${siteHost}`
+		: undefined;
 
 	return {
 		userSettings,
@@ -37,6 +43,7 @@ export async function load({ locals, url, params, cookies }) {
 		appMenuItems,
 		qualifierSuggestions,
 		matomoId,
+		siteBase,
 		initialCookieConsentModal: !cookies.get('cc_cookie')
 	};
 }

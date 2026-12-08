@@ -12,6 +12,7 @@ export async function load({ params, data, url }) {
 	const dismissedBanner3 = data.dismissedBanner3;
 	const subsetMapping = data.subsetMapping;
 	const siteName = data.siteName;
+	const siteBase = data.siteBase;
 	const heroImage = data.heroImage;
 	const features = data.features;
 	const footer = data.footer;
@@ -29,6 +30,7 @@ export async function load({ params, data, url }) {
 		dismissedBanner3,
 		subsetMapping,
 		siteName,
+		siteBase,
 		heroImage,
 		features,
 		footer,
