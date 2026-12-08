@@ -97,6 +97,9 @@
 	}: Props = $props();
 
 	const fnurgel = $derived(normalizeId(recordUri));
+	const recordHref = $derived(
+		page.data.siteBase ? page.data.siteBase + new URL(recordUri).pathname : recordUri
+	);
 	const uidPrefix = $derived(uid ? `${uid}-` : ''); // used for prefixing id's when resource is rendered inside panes
 	const trailingPane = getTrailingPaneContext();
 	const userSettings = getUserSettings();
@@ -563,7 +566,7 @@
 				{:else}
 					<p>
 						<!-- eslint-disable svelte/no-navigation-without-resolve -->
-						{page.data.t('resource.recordLink')}: <a href={recordUri} class="link">{recordUri}</a>
+						{page.data.t('resource.recordLink')}: <a href={recordHref} class="link">{recordHref}</a>
 					</p>
 					<p>
 						{page.data.t('resource.extUriLink')}:
