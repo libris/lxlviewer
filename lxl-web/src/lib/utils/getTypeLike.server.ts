@@ -179,7 +179,7 @@ function getTypeLike(thing: FramedData, vocabUtil: VocabUtil): TypeLike {
 	) {
 		result.identifyQualifier = [];
 		asArray(thing['swepub:contentType']).forEach((c) => {
-			if (c[JsonLd.TYPE] === 'https://id.kb.se/term/swepub/ContentType') {
+			if (c[JsonLd.TYPE] === 'swepub:ContentType') {
 				result.identifyQualifier?.push(c);
 			}
 		});
