@@ -410,7 +410,8 @@
 						"appliesTo",
 						"identifiedBy",
 						"describedBy",
-						"marc:displayText"
+						"marc:displayText",
+						"_find"
 					]
 				},
 				"Item": {
@@ -1859,7 +1860,7 @@
 			"@id": "Instance-format",
 			"@type": "fresnel:Format",
 			"fresnel:classFormatDomain": ["Instance"],
-			"fresnel:resourceStyle": ["extIfUri()", "uriToId()"]
+			"fresnel:resourceStyle": ["findToTop()", "extIfUri()", "uriToId()"]
 		},
 		"Agent-format": {
 			"@id": "Agent-format",
