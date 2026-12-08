@@ -7,6 +7,7 @@ import { mapGetters } from 'vuex';
 import * as VocabUtil from 'lxljs/vocab';
 import * as StringUtil from 'lxljs/string';
 import * as RecordUtil from '@/utils/record';
+import * as DataUtil from '@/utils/data';
 import Spinner from '@/components/shared/spinner.vue';
 import PanelComponent from '@/components/shared/panel-component.vue';
 import ModalPagination from '@/components/inspector/modal-pagination.vue';
@@ -419,7 +420,8 @@ export default {
           '@id': this.user.getActiveLibraryUri(),
         };
       }
-      this.addItem(obj);
+      DataUtil.fetchMissingLinkedToQuoted(obj, this.$store)
+        .finally(() => this.addItem(obj));
     },
     addIdList() {
       this.$store.dispatch('pushInspectorEvent', {
