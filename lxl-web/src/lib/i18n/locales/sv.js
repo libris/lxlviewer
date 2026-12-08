@@ -132,7 +132,7 @@ export default {
 		'librissearch:yearPublished': 'Utgivningsår',
 		intendedAudience: 'Målgrupp',
 		classification: 'Klassifikation',
-		'librissearch:derivedFromPublisher': 'Metadatakälla',
+		'librissearch:derivedFromPublisher': 'Organisation',
 		'swepub:contentType': 'Innehållsmärkning',
 		nationality: 'Nationalitet/verksamhetsland',
 		hasOccupation: 'Har yrke eller sysselsättning',
