@@ -49,6 +49,7 @@ declare global {
 			locale: string;
 			qualifierSuggestions: QualifierSuggestion2[];
 			siteName?: string;
+			siteBase?: string;
 			matomoId?: number;
 			subsetMapping: DisplayMapping[] | undefined;
 			userSettings: UserSettings;
