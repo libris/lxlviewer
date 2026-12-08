@@ -133,7 +133,7 @@ export default {
 		'librissearch:yearPublished': 'Year published',
 		intendedAudience: 'Intended audience',
 		classification: 'Classification',
-		'librissearch:derivedFromPublisher': 'Metadata source',
+		'librissearch:derivedFromPublisher': 'Organization',
 		'swepub:contentType': 'Content label',
 		nationality: 'Nationality',
 		hasOccupation: 'Has Occupation',
