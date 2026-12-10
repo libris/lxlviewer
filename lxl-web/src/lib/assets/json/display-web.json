@@ -424,7 +424,13 @@
 					"@id": "Record-chips",
 					"@type": "fresnel:Lens",
 					"classLensDomain": "Record",
-					"showProperties": ["controlNumber", "_find"]
+					"showProperties": [
+						"controlNumber",
+						{
+							"alternateProperties": [{ "subPropertyOf": "identifiedBy", "range": "Identifier" }]
+						},
+						"_find"
+					]
 				},
 				"Library": {
 					"@id": "Library-chips",
@@ -484,7 +490,8 @@
 						"marc:numeration",
 						"marc:titlesAndOtherWordsAssociatedWithAName",
 						"fullerFormOfName",
-						"lifeSpan"
+						"lifeSpan",
+						"_find"
 					]
 				},
 				"Organization": {
@@ -1205,7 +1212,8 @@
 						{
 							"alternateProperties": [{ "subPropertyOf": "identifiedBy", "range": "SMDBNumber" }]
 						},
-						"controlNumber"
+						"controlNumber",
+						"derivedFrom"
 					]
 				},
 				"Item": {
