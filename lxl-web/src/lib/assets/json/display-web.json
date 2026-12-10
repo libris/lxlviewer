@@ -490,7 +490,8 @@
 						"marc:numeration",
 						"marc:titlesAndOtherWordsAssociatedWithAName",
 						"fullerFormOfName",
-						"lifeSpan"
+						"lifeSpan",
+						"_find"
 					]
 				},
 				"Organization": {
