@@ -140,6 +140,12 @@ export const load = async ({ params, locals, fetch, url }) => {
 
 	if (mainEntity['category']) {
 		const category = typeLike.none.filter((c) => first(asArray(c[JsonLd.TYPE])) !== 'ContentType');
+		// blank nodes are currently not included in _categoryByCollection, so add them
+		category.push(
+			...asArray(mainEntity['category'] as FramedData[])
+				.filter((c) => !c[JsonLd.ID])
+				.filter((c) => !typeLike.none.includes(c))
+		);
 		if (category.length > 0) {
 			mainEntity['category'] = category;
 		} else {
