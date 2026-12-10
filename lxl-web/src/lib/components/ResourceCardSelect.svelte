@@ -18,7 +18,7 @@
 <div
 	class={[
 		'card-select flex items-start justify-start gap-0.5',
-		variant === 'default' && 'flex-col md:pl-1',
+		variant !== 'gallery' && 'flex-col md:pl-1',
 		variant === 'gallery' && 'items-center my-0.5 gap-1'
 	]}
 >

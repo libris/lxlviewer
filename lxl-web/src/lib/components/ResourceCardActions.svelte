@@ -29,7 +29,7 @@
 	const { item, id, variant = 'default' }: Props = $props();
 	const modal = getModalContext();
 
-	const galleryCard = $derived(variant === 'gallery');
+	const defaultCard = $derived(variant === 'default');
 
 	// better way to check if data is an instance?
 	const isInstanceCard = $derived(
@@ -78,9 +78,9 @@
 
 <div
 	class={[
-		'card-actions flex flex-wrap w-full gap-1 pt-1.5 print:hidden',
-		!galleryCard && 'justify-end gap-1 sm:pt-0',
-		galleryCard && 'mt-auto gap-2'
+		'card-actions flex flex-wrap w-full pt-1.5 print:hidden',
+		defaultCard && 'justify-end gap-1 sm:pt-0',
+		!defaultCard && 'mt-auto gap-2'
 	]}
 >
 	{#if isLibraryCard(item)}
@@ -100,8 +100,8 @@
 {#snippet freeOnline()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={firstMediaLink}
 		target="_blank"
@@ -118,8 +118,8 @@
 {#snippet citeBtn()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			defaultCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={getCiteLink(page.url, id)}
 		onclick={(event) => handleClickCite(event, id, modal)}
@@ -135,8 +135,8 @@
 		userSettings.myLibraries && Object.keys(userSettings.myLibraries).includes(item.libraryId)}
 	<button
 		class={[
-			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		type="button"
 		onclick={() =>
@@ -172,8 +172,8 @@
 {#snippet holdingsButton()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			defaultCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={page.data.localizeHref(getHoldingsLink(page.url, id))}
 		data-sveltekit-preload-data={isInstanceCard ? 'false' : ''}
@@ -210,10 +210,14 @@
 		grid-area: actions;
 	}
 
-	.btn-gallery-card {
+	.btn-variant-card {
 		display: flex;
 		align-items: center;
 		gap: calc(var(--spacing) * 1);
 		font-size: var(--text-sm);
+	}
+
+	:global(.resource-card.compact) .btn-variant-card {
+		font-size: var(--text-xs);
 	}
 </style>

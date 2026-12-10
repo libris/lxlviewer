@@ -64,7 +64,9 @@
 	const isPerson = $derived(item[JsonLd.TYPE] === 'Person');
 	let loadedImage = $state(false);
 
+	const defaultCard = $derived(variant === 'default');
 	const galleryCard = $derived(variant === 'gallery');
+	const compactCard = $derived(variant === 'compact');
 	const isBibliography = $derived(item[JsonLd.TYPE] === 'Bibliography' && item?.sigel);
 
 	const resourceLink = $derived.by(() => {
@@ -123,86 +125,95 @@
 	}
 </script>
 
-{#snippet image()}
-	{#if galleryCard}
-		{@render galleryImage()}
-	{:else}
-		<div class="pointer-events-none relative flex">
-			{#if item.image}
-				<img
-					src={item.image.url}
-					width={item.image.widthPx > 0 ? item.image.widthPx : undefined}
-					height={item.image.heightPx > 0 ? item.image.heightPx : undefined}
-					loading={lazyImage ? 'lazy' : undefined}
-					fetchpriority={typeof highPriorityImage === 'boolean' && highPriorityImage
-						? 'high'
-						: undefined}
-					alt=""
-					class={[
-						'object-top',
-						isPerson ? 'aspect-square rounded-full object-cover' : 'aspect-2/3 object-contain'
-					]}
-				/>
-			{:else}
-				<div class="flex items-center justify-center">
-					<img
-						src={placeholder}
-						alt=""
-						class={[
-							isPerson ? 'rounded-full' : 'rounded-sm',
-							'placeholder object-cover object-top',
-							bookAspectRatio(item.typeForIcon) && 'aspect-3/4'
-						]}
-					/>
-					<TypeIcon type={item.typeForIcon} class="absolute text-2xl text-neutral-400" />
-				</div>
-			{/if}
-		</div>
-	{/if}
+{#snippet cardHeaderTop(element: Elem)}
+	<svelte:element this={element} class={['card-header-top', galleryCard && 'line-clamp-2']}>
+		{#if !compactCard}
+			<TypeIcon type={item.typeForIcon} class="text-2xs mr-px mb-px inline align-text-bottom" />
+		{/if}
+		<span class="font-medium">
+			{item.typeStr}
+		</span>
+		{#if webCardHeaderTop}
+			<span class="divider">{' · '}</span>
+			<DecoratedData2
+				data={webCardHeaderTop}
+				showLabels={ShowLabelsOptions.Never}
+				allowLinks={linkToResource ? allowLinks : false}
+				{allowPopovers}
+				parent={Elem.Span}
+				skipOuter={true}
+			/>
+		{/if}
+	</svelte:element>
 {/snippet}
 
-{#snippet galleryImage()}
+{#snippet image()}
 	<div
 		class={[
-			'resource-image mx-auto mb-2 flex w-full items-end justify-center',
-			aspectRatio === 'square' && 'aspect-square rounded-lg'
+			defaultCard && 'pointer-events-none relative flex',
+			galleryCard && [
+				'resource-image mx-auto mb-2 flex w-full items-end justify-center',
+				aspectRatio === 'square' && 'aspect-square rounded-lg'
+			],
+			compactCard && 'relative flex'
 		]}
 	>
 		{#if item.image}
 			<img
 				src={item.image.url}
-				width={item.image.widthPx > 0 ? item.image?.widthPx : undefined}
-				height={item.image.heightPx > 0 ? item.image?.heightPx : undefined}
+				width={item.image.widthPx > 0 ? item.image.widthPx : undefined}
+				height={item.image.heightPx > 0 ? item.image.heightPx : undefined}
 				alt=""
 				loading={lazyImage ? 'lazy' : undefined}
-				fetchpriority={typeof highPriorityImage === 'boolean' && highPriorityImage
-					? 'high'
-					: undefined}
+				fetchpriority={highPriorityImage ? 'high' : undefined}
 				class={[
-					'w-full object-bottom transition-opacity',
-					aspectRatio === 'square' && 'aspect-square',
-					fadeInImage && !loadedImage && 'opacity-0 motion-reduce:opacity-100 noscript:opacity-100',
-					isPerson ? 'rounded-full object-cover' : 'object-contain'
+					isPerson ? 'aspect-square rounded-full object-cover' : 'object-contain',
+					defaultCard && ['object-top', !isPerson && 'aspect-2/3'],
+					galleryCard && ['w-full object-bottom', aspectRatio === 'square' && 'aspect-square'],
+					compactCard && 'aspect-square object-top',
+					fadeInImage && [
+						'transition-opacity',
+						!loadedImage && 'opacity-0 motion-reduce:opacity-100 noscript:opacity-100'
+					]
 				]}
 				onload={fadeInImage ? () => (loadedImage = true) : undefined}
 			/>
+			{#if compactCard && !isPerson && item[JsonLd.TYPE] !== 'Text'}
+				<div class="type-icon absolute -top-1.5 -left-1.5">
+					<div class="bg-page rounded-sm border border-neutral-100 p-1">
+						<TypeIcon type={item.typeForIcon} class="size-3" />
+					</div>
+				</div>
+			{/if}
 		{:else}
 			<div
 				class={[
-					'relative flex w-full items-center justify-center',
-					aspectRatio === 'square' && 'aspect-square'
+					'flex items-center justify-center',
+					galleryCard && ['relative w-full', aspectRatio === 'square' && 'aspect-square']
 				]}
 			>
 				<img
 					src={placeholder}
 					alt=""
 					class={[
-						'h-full object-cover',
-						isPerson ? 'rounded-full' : 'rounded-lg',
-						bookAspectRatio(item.typeForIcon) && 'aspect-3/4'
+						'placeholder',
+						defaultCard && 'object-cover object-top',
+						galleryCard && 'h-full object-cover',
+						compactCard && 'object-contain object-top',
+						isPerson ? 'rounded-full' : galleryCard ? 'rounded-lg' : 'rounded-sm',
+						!compactCard && bookAspectRatio(item.typeForIcon) && 'aspect-3/4'
 					]}
 				/>
-				<TypeIcon type={item.typeForIcon} class="@4xs:size-14! absolute size-10 text-neutral-300" />
+				<TypeIcon
+					type={item.typeForIcon}
+					class={`absolute ${
+						galleryCard
+							? '@4xs:size-14! size-10 text-neutral-300'
+							: compactCard
+								? 'text-lg text-neutral-400'
+								: 'text-2xl text-neutral-400'
+					}`}
+				/>
 			</div>
 		{/if}
 	</div>
@@ -246,6 +257,7 @@
 			variant,
 			!page.data.features.resourceImages && 'no-image',
 			variant === 'default' && 'p-3',
+			compactCard && 'px-3 py-1.5',
 			selectable && 'selectable'
 		]}
 		data-testid="resource-card"
@@ -273,27 +285,8 @@
 		<div class="card-content flex flex-col">
 			<header id={titleId}>
 				<!-- header-top -->
-				{#if item.typeStr && !hideType}
-					<p class={['card-header-top', galleryCard && 'line-clamp-2']}>
-						<TypeIcon
-							type={item.typeForIcon}
-							class="text-2xs mr-px mb-px inline align-text-bottom"
-						/>
-						<span class="font-medium">
-							{item.typeStr}
-						</span>
-						{#if webCardHeaderTop}
-							<span class="divider">{' · '}</span>
-							<DecoratedData2
-								data={webCardHeaderTop}
-								showLabels={ShowLabelsOptions.Never}
-								allowLinks={linkToResource ? allowLinks : false}
-								{allowPopovers}
-								parent={Elem.Span}
-								skipOuter={true}
-							/>
-						{/if}
-					</p>
+				{#if item.typeStr && !hideType && !compactCard}
+					{@render cardHeaderTop(Elem.P)}
 				{/if}
 				<hgroup>
 					<!-- heading -->
@@ -301,14 +294,16 @@
 						this={headingElement}
 						class={[
 							'card-header-title decorated-heading',
-							!galleryCard && 'text-base',
-							galleryCard && 'text-base line-clamp-3'
+							defaultCard && 'text-base',
+							galleryCard && 'text-base line-clamp-3',
+							compactCard && 'text-sm inline gap-1 line-clamp-1'
 						]}
 					>
 						{#if resourceLink}
 							<a
 								href={resourceLink}
-								class="resource-link block hover:text-link focus:text-link hover:underline focus:underline"
+								class="resource-link hover:text-link focus:text-link hover:underline focus:underline"
+								class:link={compactCard}
 								aria-describedby={`${bodyId} ${footerId}`}
 								onclick={passAlongAdjacentSearchResults}
 							>
@@ -317,9 +312,35 @@
 						{:else}
 							<span class="block">{@render heading()}</span>
 						{/if}
+						{#if compactCard && cardBody}
+							<span class="font-normal">{' / '}</span>
+							<span class="font-normal">
+								<DecoratedData2
+									data={cardBody}
+									showLabels={ShowLabelsOptions.Never}
+									{allowLinks}
+									{allowPopovers}
+									limit={{
+										contribution: 1,
+										hasPart: 1,
+										related: 1,
+										broader: 1,
+										narrower: 1,
+										identifiedBy: 1
+									}}
+									suppressProperty={[
+										'isPartOf.identifiedBy',
+										'isPartOf.publication',
+										...(suppressProperty || [])
+									]}
+									parent={Elem.Span}
+									skipOuter={true}
+								/>
+							</span>
+						{/if}
 					</svelte:element>
 				</hgroup>
-				{#if webCardHeaderExtra && !galleryCard}
+				{#if webCardHeaderExtra && defaultCard}
 					<!-- header extra -->
 					<p class={['card-header-extra', galleryCard && 'mt-1 line-clamp-2']}>
 						<DecoratedData2
@@ -332,7 +353,7 @@
 						/>
 					</p>
 				{/if}
-				{#if item['_workTitle2'] && isResourceNode(item['_workTitle2']) && !galleryCard}
+				{#if item['_workTitle2'] && isResourceNode(item['_workTitle2']) && defaultCard}
 					<!-- work title 2 -->
 					<p class="card-header-extra">
 						<DecoratedData2
@@ -346,7 +367,7 @@
 					</p>
 				{/if}
 			</header>
-			{#if cardBody}
+			{#if cardBody && !compactCard}
 				<!-- card-body -->
 				<div class="card-body mt-1 text-sm" id={bodyId}>
 					<DecoratedData2
@@ -375,7 +396,7 @@
 		</div>
 		{#if item.selectTypeStr || cardFooter || isBibliography}
 			<!-- card-footer -->
-			<footer class="card-footer mt-1" id={footerId}>
+			<footer id={footerId} class={['card-footer mt-1', compactCard && 'inline']}>
 				{#if isBibliography}
 					{@render bibliographyLink()}
 				{/if}
@@ -433,6 +454,10 @@
 							{/if}
 						{/each}
 					</span>
+				{/if}
+				{#if compactCard}
+					<span class="divider">{'·'}</span>
+					{@render cardHeaderTop(Elem.Span)}
 				{/if}
 			</footer>
 		{/if}
@@ -507,6 +532,24 @@
 				'content'
 				'footer'
 				'actions';
+
+			& :global(.person-extra),
+			& :global(.contribution-role) {
+				display: none;
+			}
+
+			&:has(.instances-years) .select-type-str,
+			&:has(.instances-years) .select-type-str + .divider {
+				display: none;
+			}
+		}
+
+		&.compact {
+			/* Compact variant */
+			grid-template-columns: minmax(0px, auto) 48px 1fr auto auto;
+			grid-template-areas:
+				'select image content actions'
+				'select image footer actions';
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {

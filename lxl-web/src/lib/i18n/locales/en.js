@@ -241,7 +241,8 @@ export default {
 	viewMode: {
 		label: 'View mode',
 		default: 'Default view',
-		gallery: 'Gallery view'
+		gallery: 'Gallery view',
+		compact: 'Compact view'
 	},
 	errors: {
 		somethingWentWrong: 'Something went wrong',

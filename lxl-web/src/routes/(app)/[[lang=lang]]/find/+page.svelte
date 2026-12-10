@@ -51,7 +51,9 @@
 
 	const offset = $derived(parseInt(page.url.searchParams.get('_offset') || '0'));
 	const viewMode = $derived(userSettings.viewMode || 'default');
+	const isDefault = $derived(viewMode === 'default');
 	const isGallery = $derived(viewMode === 'gallery');
+	const isCompact = $derived(viewMode === 'compact');
 
 	function onOpenLeadingPane() {
 		userSettings.openLeadingPane();
@@ -95,7 +97,7 @@
 					<ol
 						aria-labelledby="search-results"
 						class={[
-							!isGallery && 'flex flex-col',
+							(isDefault || isCompact) && 'flex flex-col',
 							isGallery &&
 								'grid p-4 gap-x-6 gap-y-8 grid-cols-1 lg:p-6 @lg/result:grid-cols-2 @3xl/result:grid-cols-3 @5xl/result:grid-cols-4 @7xl/result:grid-cols-5 @10xl/result:grid-cols-6'
 						]}
@@ -115,7 +117,7 @@
 					<Pagination data={searchResult} />
 				</div>
 				<!-- trailing pane toolbar -->
-				<div class={['search-result-aside min-w-75', isGallery && 'hidden']}>
+				<div class={['search-result-aside min-w-75', !isDefault && 'hidden']}>
 					<div class="sticky-toolbar hidden @5xl/content:block">
 						<Toolbar />
 					</div>
