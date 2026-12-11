@@ -204,6 +204,7 @@ export default {
 		showEquals: 'Only show exact matches for'
 	},
 	supersearch: {
+		moreQualifiers: 'More filters',
 		search: 'Search',
 		addQualifiers: 'Add filter',
 		loading: 'Loading...',

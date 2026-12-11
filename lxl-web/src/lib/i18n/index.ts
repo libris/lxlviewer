@@ -5,10 +5,22 @@ export type TranslateFn = {
 	(key: string, values?: { [key: string]: string }): string;
 };
 
+export type OptionalTranslateFn = {
+	(key: string, values?: { [key: string]: string }): string | undefined;
+};
+
 // locale -> section -> item
 export type Translations = Record<string, Record<string, Record<string, string>>>;
 
-export async function getTranslator(locale: LocaleCode, siteOverrides?: Translations) {
+export async function getTranslator(
+	locale: LocaleCode,
+	siteOverrides?: Translations
+): Promise<TranslateFn> {
+	const translate = await getOptionalTranslator(locale, siteOverrides);
+	return (key, values) => translate(key, values) ?? key;
+}
+
+export async function getOptionalTranslator(locale: LocaleCode, siteOverrides?: Translations) {
 	const loadedTranslations: Translations = {};
 	let siteTranslations: Translations | undefined = undefined;
 	try {
@@ -21,7 +33,7 @@ export async function getTranslator(locale: LocaleCode, siteOverrides?: Translat
 
 	siteTranslations = siteOverrides;
 
-	return (key: string, values?: { [key: string]: string }): string => {
+	return (key: string, values?: { [key: string]: string }): string | undefined => {
 		if (!key.includes('.')) {
 			// do we require nested keys?
 			throw new Error('Incorrect i11n key');
@@ -52,7 +64,6 @@ export async function getTranslator(locale: LocaleCode, siteOverrides?: Translat
 			return interpolate(fallbackResult, values);
 		}
 
-		console.error(`Missing fallback translation for ${key}`);
-		return key;
+		return undefined;
 	};
 }

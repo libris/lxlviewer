@@ -122,6 +122,7 @@
 						},
 						"inScheme",
 						"altLabel",
+						"comment",
 						"broader",
 						{ "inverseOf": "broader" },
 						"related",
@@ -216,7 +217,8 @@
 								"termComponentList",
 								"code"
 							]
-						}
+						},
+						"_find"
 					]
 				},
 				"ISSN": {
@@ -1626,7 +1628,7 @@
 			"@id": "GenreForm-format",
 			"@type": "fresnel:Format",
 			"fresnel:classFormatDomain": ["GenreForm"],
-			"fresnel:resourceStyle": ["link"]
+			"fresnel:resourceStyle": ["findToTop()", "link"]
 		},
 		"WorkCategory-format": {
 			"@id": "WorkCategory-format",

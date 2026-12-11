@@ -13,15 +13,18 @@ import type { QualifierDefinition, QualifierDefinitionGroup } from '#lib/types/s
 import { getCompactUri } from 'lxljs/string';
 import { API_URL } from '$app/env/private';
 import { resolveSearchPaths, type SearchPathContext } from './searchPaths.js';
+import { getOptionalTranslator, type OptionalTranslateFn } from '#lib/i18n/index.js';
 
 export async function load({ locals, params }) {
 	const locale = getSupportedLocale(params?.lang);
 	const all = getHelpFilterGroups(locals.vocab, locals.filters);
 
+	const translate = await getOptionalTranslator(locale, locals.site?.configuration?.locales);
+
 	const filterGroups: QualifierDefinitionGroup[] = all.map((group) => ({
 		filters: (asArray<unknown>((group.items as Data | undefined)?.[JsonLd.LIST]) as Data[])
 			.map((p) => locals.vocab.getDefinition(p[JsonLd.ID] as string))
-			.map((p) => mapSearchFilterDefinition(p, locale, locals.vocab, locals.display))
+			.map((p) => mapSearchFilterDefinition(p, locale, locals.vocab, locals.display, translate))
 			.filter((p): p is QualifierDefinition => p !== null),
 		label: locals.display.getTranslated(group, 'label', locale),
 		filterGroupDescription: locals.display.getTranslated(group, 'ls:filterGroupDescription', locale)
@@ -40,7 +43,8 @@ function mapSearchFilterDefinition(
 	def: FramedData,
 	locale: LocaleCode,
 	vocab: VocabUtil,
-	display: DisplayUtil
+	display: DisplayUtil,
+	translate: OptionalTranslateFn
 ): QualifierDefinition | null {
 	try {
 		const otherLangLabels = otherLocales(locale).map((l) =>
@@ -55,12 +59,18 @@ function mapSearchFilterDefinition(
 			recordUrlBase: API_URL
 		};
 
+		// allow for site overrides
+		// TODO should these be specified in vocab instead?
+		const description =
+			translate('ls:filterDescription' + '.' + key) ??
+			display.getTranslated(def, 'ls:filterDescription', locale);
+
 		return {
 			key: key,
 			label: toString(display.lensAndFormat(def, LensType.Chip, locale)),
 			queryCodes: (asArray(def['librisQueryCode']) || []) as string[],
 			altLabels: otherLangLabels,
-			filterDescription: display.getTranslated(def, 'ls:filterDescription', locale),
+			filterDescription: description,
 			searchPaths: resolveSearchPaths(def, ctx),
 			descriptionRemark: (asArray(display.getTranslated(def, 'ls:descriptionRemark', locale)) ||
 				[]) as string[]
