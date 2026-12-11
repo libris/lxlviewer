@@ -122,6 +122,7 @@
 						},
 						"inScheme",
 						"altLabel",
+						"comment",
 						"broader",
 						{ "inverseOf": "broader" },
 						"related",
