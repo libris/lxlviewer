@@ -108,6 +108,19 @@ test('user can jump from first row to bottom by pressing arrow up', async ({ pag
 	await expect(page.getByTestId('resource-page')).toBeVisible();
 });
 
+test('expanded dialog has "More filters" link', async ({ page }) => {
+	await page.getByTestId('supersearch').getByRole('combobox').click();
+	const link = page.getByRole('dialog').getByRole('link', { name: 'Fler filter' });
+	await expect(link).toBeVisible();
+	await expect(link).toHaveAttribute('href', '/help/filters');
+});
+
+test('"More filters" link includes current query', async ({ page }) => {
+	await page.getByTestId('supersearch').getByRole('combobox').fill('vinter');
+	const link = page.getByRole('dialog').getByRole('link', { name: 'Fler filter' });
+	await expect(link).toHaveAttribute('href', '/help/filters?_q=vinter');
+});
+
 test('qualifier keys can be added using the user interface', async ({ page }) => {
 	await page.getByTestId('supersearch').getByRole('combobox').click();
 	await page
@@ -316,7 +329,7 @@ test('add qualifier key on empty input', async ({ page, context }) => {
 	await page.keyboard.press('a');
 	await page.keyboard.press('ControlOrMeta+A');
 	await page.keyboard.press('ControlOrMeta+C');
-	await expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('title:(a)');
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('title:(a)');
 });
 
 test('add qualifier key when selection is at end of string', async ({ page }) => {
