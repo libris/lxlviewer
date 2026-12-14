@@ -19,6 +19,7 @@ export async function load({ params, data, url }) {
 	const footer = data.footer;
 	const appMenuItems = data.appMenuItems;
 	const qualifierSuggestions = data.qualifierSuggestions;
+	const matomoId = data.matomoId;
 	const initialCookieConsentModal = data.initialCookieConsentModal;
 
 	return {
@@ -38,6 +39,7 @@ export async function load({ params, data, url }) {
 		footer,
 		appMenuItems,
 		qualifierSuggestions,
+		matomoId,
 		initialCookieConsentModal
 	};
 }
