@@ -1,5 +1,6 @@
 import { getSupportedLocale } from '#lib/i18n/locales.js';
 import { defaultSiteConfiguration, resolveFeatures } from '#lib/constants/defaultSiteConfig.js';
+import { DEFAULT_SITE_ID } from '../env.js';
 
 export async function load({ locals, url, params, cookies }) {
 	const userSettings = locals.userSettings;
@@ -24,6 +25,13 @@ export async function load({ locals, url, params, cookies }) {
 		: defaultSiteConfiguration.appMenu;
 	const qualifierSuggestions = locals.qualifierSuggestionsByLocale[locale];
 	const matomoId = locals.siteConfig.matomoId;
+	// vanilla-cookieconsent always sets Domain=<hostname> on its cookie, which makes it visible to
+	// subdomains (e.g. libris.kb.se -> uppsok.libris.kb.se). Use a separate cookie per subsite so
+	// consent given on one site isn't implicitly applied to another.
+	const consentCookieName =
+		locals.siteConfig.id === DEFAULT_SITE_ID
+			? 'cc_cookie'
+			: `cc_cookie_${locals.siteConfig.id.replace(/[^A-Za-z0-9_-]/g, '_')}`;
 	const siteHost = locals.siteConfig.hosts?.[0];
 	const siteBase = siteHost
 		? siteHost.endsWith('.localhost')
@@ -45,7 +53,8 @@ export async function load({ locals, url, params, cookies }) {
 		appMenuItems,
 		qualifierSuggestions,
 		matomoId,
+		consentCookieName,
 		siteBase,
-		initialCookieConsentModal: !cookies.get('cc_cookie')
+		initialCookieConsentModal: !cookies.get(consentCookieName)
 	};
 }

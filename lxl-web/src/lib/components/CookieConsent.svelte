@@ -19,8 +19,19 @@
 		return JSON.parse(JSON.stringify(translations).replaceAll('{siteName}', siteName));
 	}
 
+	function syncMatomoConsent() {
+		if (CookieConsent.acceptedCategory('analytics')) {
+			$matomoTracker?.rememberConsentGiven();
+		} else {
+			$matomoTracker?.forgetConsentGiven();
+		}
+	}
+
 	const config: CookieConsent.CookieConsentConfig = {
 		root: '#cookie-consent-container',
+		cookie: {
+			name: page.data.consentCookieName ?? 'cc_cookie'
+		},
 		guiOptions: {
 			consentModal: {
 				layout: 'bar',
@@ -45,18 +56,8 @@
 				}
 			}
 		},
-		onConsent: ({ cookie }) => {
-			if (cookie.categories.includes('analytics')) {
-				$matomoTracker?.rememberConsentGiven();
-			}
-		},
-		onChange: ({ cookie }) => {
-			if (cookie.categories.includes('analytics')) {
-				$matomoTracker?.rememberConsentGiven();
-			} else {
-				$matomoTracker?.forgetConsentGiven();
-			}
-		},
+		onConsent: syncMatomoConsent,
+		onChange: syncMatomoConsent,
 		onModalShow: () => {
 			cookieConsentContext.visibleModal = true;
 		},
@@ -77,8 +78,8 @@
 	});
 
 	$effect(() => {
-		if ($matomoTracker && CookieConsent.acceptedCategory('analytics')) {
-			$matomoTracker.rememberConsentGiven();
+		if ($matomoTracker) {
+			syncMatomoConsent();
 		}
 	});
 
