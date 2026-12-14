@@ -1,10 +1,11 @@
 <script>
 	import { page } from '$app/state';
 	import getPageTitle from '#lib/utils/getPageTitle.js';
-	import librisLogo from '#lib/assets/img/libris-logo.svg';
+	import { getSiteLogo } from '#lib/constants/siteLogos.js';
 
 	let { showHeader = false } = $props();
 	const siteName = $derived(page.data.siteName || 'Libris');
+	const logo = $derived(getSiteLogo(page.data.logo));
 
 	function getErrorPageTitle() {
 		if (page.status === 404) {
@@ -24,11 +25,11 @@
 	<header class="flex justify-center pt-8 lg:pt-16">
 		<!-- eslint-disable svelte/no-navigation-without-resolve -->
 		<a href={page.data.localizeHref(page.data.base)} class="flex flex-row gap-2 no-underline">
-			{#if siteName === 'Libris'}
+			{#if logo}
 				<img
-					src={librisLogo}
-					width={66}
-					height={75}
+					src={logo.src}
+					width={logo.width}
+					height={logo.height}
 					alt=""
 					class={['w-auto mb-0.5 h-6 sm:h-8.5 sm:pb-1 2xl:h-10.75']}
 				/>

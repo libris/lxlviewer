@@ -2,6 +2,7 @@
 	"lxlwebConfiguration": {
 		"themeName": "libris",
 		"favicon": "libris",
+		"logo": "libris",
 		"heroImage": "bg-marbling01.jpg",
 		"features": {
 			"specialCollections": true,
