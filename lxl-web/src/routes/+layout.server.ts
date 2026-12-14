@@ -13,6 +13,7 @@ export async function load({ locals, url, params, cookies }) {
 
 	const siteName = locals.site?.name;
 	const siteTranslations = locals.site?.configuration?.locales;
+	const logo = locals.site ? locals.site.configuration?.logo : defaultSiteConfiguration.logo;
 	const heroImage = locals.site?.configuration?.heroImage ?? defaultSiteConfiguration.heroImage;
 	const features = resolveFeatures(locals.site?.configuration?.features);
 	const footer = locals.site
@@ -37,6 +38,7 @@ export async function load({ locals, url, params, cookies }) {
 		subsetMapping,
 		siteName,
 		siteTranslations,
+		logo,
 		heroImage,
 		features,
 		footer,
