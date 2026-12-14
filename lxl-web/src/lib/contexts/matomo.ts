@@ -3,7 +3,6 @@ import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 import { type Writable } from 'svelte/store';
 import { type MatomoTracker } from '#lib/types/matomo.js';
-import { setContext, getContext } from 'svelte';
 
 const tracker = writable<MatomoTracker>();
 
@@ -30,11 +29,6 @@ export function setMatomoTracker(matomoId: number | undefined) {
 	}
 }
 
-export function setMatomoContext(matomoId: number | undefined) {
-	setMatomoTracker(matomoId);
-	setContext('matomo', tracker);
-}
-
-export function getMatomoTracker() {
-	return getContext<Writable<MatomoTracker>>('matomo');
+export function getMatomoTracker(): Writable<MatomoTracker> {
+	return tracker;
 }

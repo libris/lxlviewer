@@ -2,7 +2,7 @@
 	import { PUBLIC_MATOMO_URL } from '$app/env/public';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { setMatomoTracker, getMatomoTracker, setMatomoContext } from '#lib/contexts/matomo.js';
+	import { setMatomoTracker, getMatomoTracker } from '#lib/contexts/matomo.js';
 	import { onMount, type Snippet } from 'svelte';
 	import { browser } from '$app/env';
 
@@ -16,7 +16,7 @@
 	const matomoId: number | undefined = page.data.matomoId;
 	let scriptTag: HTMLScriptElement | undefined = $state();
 
-	setMatomoContext(matomoId);
+	setMatomoTracker(matomoId);
 	const tracker = getMatomoTracker();
 
 	function onMatomoScriptLoad() {
