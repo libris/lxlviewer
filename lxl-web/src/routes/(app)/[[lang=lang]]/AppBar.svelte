@@ -17,7 +17,7 @@
 	import { page } from '$app/state';
 	import { beforeNavigate } from '$app/navigation';
 	import { getSearchContext } from '#lib/contexts/search.js';
-	import librisLogo from '#lib/assets/img/libris-logo.svg';
+	import { getSiteLogo } from '#lib/constants/siteLogos.js';
 	import AppSearch from './AppSearch.svelte';
 	import SkipToContent from '#lib/components/SkipToContent.svelte';
 	import AppMenuContent from '#lib/components/AppMenuContent.svelte';
@@ -52,6 +52,7 @@
 		);
 	});
 	const siteName = $derived(page.data.siteName || 'Libris');
+	const logo = $derived(getSiteLogo(page.data.logo));
 	const isHomeRoute = $derived(page.route.id === '/(app)/[[lang=lang]]');
 	const isFindRoute = $derived(page.route.id === '/(app)/[[lang=lang]]/find');
 
@@ -156,16 +157,13 @@
 					aria-current={page.route.id === '/(app)/[[lang=lang]]' ? 'page' : undefined}
 					data-testid="home"
 				>
-					{#if siteName === 'Libris'}
+					{#if logo}
 						<img
-							src={librisLogo}
-							width={66}
-							height={75}
+							src={logo.src}
+							width={logo.width}
+							height={logo.height}
 							alt=""
-							class={[
-								'w-auto',
-								subset ? 'h-5.5 2xl:h-9' : 'mb-1.5 h-6.5 sm:h-8.5 sm:mb-0.5 sm:pb-1 2xl:h-10.75'
-							]}
+							class={['w-auto', subset ? 'h-5.5 2xl:h-9' : logo.class]}
 						/>
 					{/if}
 					<p
