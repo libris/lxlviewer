@@ -13,6 +13,7 @@ export async function load({ params, data, url }) {
 	const subsetMapping = data.subsetMapping;
 	const siteName = data.siteName;
 	const siteBase = data.siteBase;
+	const logo = data.logo;
 	const heroImage = data.heroImage;
 	const features = data.features;
 	const footer = data.footer;
@@ -31,6 +32,7 @@ export async function load({ params, data, url }) {
 		subsetMapping,
 		siteName,
 		siteBase,
+		logo,
 		heroImage,
 		features,
 		footer,

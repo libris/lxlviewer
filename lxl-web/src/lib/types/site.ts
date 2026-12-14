@@ -67,6 +67,8 @@ export interface Site {
 	configuration?: {
 		themeName?: string;
 		favicon?: string;
+		// name of a logo in `#lib/constants/siteLogos.ts`
+		logo?: string;
 		// file name of an image in `#lib/assets/img/hero/` or an absolute URL.
 		heroImage?: string;
 		locales?: Translations;
