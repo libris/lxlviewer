@@ -31,7 +31,7 @@
 					width={logo.width}
 					height={logo.height}
 					alt=""
-					class={['w-auto mb-0.5 h-6 sm:h-8.5 sm:pb-1 2xl:h-10.75']}
+					class={['w-auto', logo.class]}
 				/>
 			{/if}
 			<p class="font-display text-body text-2xl sm:text-3xl 2xl:text-4xl whitespace-nowrap">
