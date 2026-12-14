@@ -77,6 +77,12 @@
 	});
 
 	$effect(() => {
+		if ($matomoTracker && CookieConsent.acceptedCategory('analytics')) {
+			$matomoTracker.rememberConsentGiven();
+		}
+	});
+
+	$effect(() => {
 		CookieConsent.setLanguage(page.data.locale);
 	});
 </script>
