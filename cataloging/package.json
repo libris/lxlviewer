@@ -1,6 +1,6 @@
 {
   "name": "cataloging",
-  "version": "1.47.8",
+  "version": "1.47.9",
   "type": "module",
   "private": true,
   "scripts": {
