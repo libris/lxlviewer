@@ -80,7 +80,6 @@ export default {
 	footer: {
 		logo: 'National Library of Sweden logotype',
 		information: 'Information',
-		faq: 'FAQ',
 		contact: 'Contact',
 		customerSupport: 'Libris customer support',
 		cookies: 'Manage cookies',
