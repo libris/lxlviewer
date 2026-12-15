@@ -415,7 +415,11 @@ function getName(agent: Agent | Agent[] | undefined): CSLName[] | null {
 		name.suffix = suffix;
 	}
 	if (!name.family && !name.given && !name.literal) {
-		return null;
+		if (flattenedAgent.computedLabel) {
+			name.literal = flattenedAgent.computedLabel;
+		} else {
+			return null;
+		}
 	}
 	return [name as CSLName];
 }
