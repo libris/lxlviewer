@@ -65,7 +65,12 @@ export const load = async ({ params, locals, fetch, url }) => {
 	const subsetFilter = url.searchParams.get('_r');
 	const _q = url.searchParams.get('_q');
 
-	const resourcePath = params.resource.split('/').map(encodeURIComponent).join('/');
+	// ":" is valid in path segments and required by the backend for certain resources
+	// (e.g. swepub:oai:...)
+	const resourcePath = params.resource
+		.split('/')
+		.map((s) => encodeURIComponent(s).replaceAll('%3A', ':'))
+		.join('/');
 	const resourceRes = await fetch(`${API_URL}/${resourcePath}?framed=true&_findBlank=true`, {
 		headers: { Accept: 'application/ld+json' }
 	});
