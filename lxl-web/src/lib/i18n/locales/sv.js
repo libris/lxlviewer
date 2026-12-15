@@ -79,7 +79,6 @@ export default {
 	footer: {
 		logo: 'Kungliga bibliotekets logotyp',
 		information: 'Information',
-		faq: 'Frågor och svar',
 		contact: 'Kontakt',
 		customerSupport: 'Libris kundservice',
 		cookies: 'Hantera kakor',
