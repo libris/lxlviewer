@@ -127,11 +127,9 @@
 
 {#snippet cardHeaderTop(element: Elem)}
 	<svelte:element this={element} class={['card-header-top', galleryCard && 'line-clamp-2']}>
-		{#if !compactCard}
-			<TypeIcon type={item.typeForIcon} class="text-2xs mr-px mb-px inline align-text-bottom" />
-		{/if}
+		<TypeIcon type={item.typeForIcon} class="text-2xs mr-px mb-px inline align-text-bottom" />
 		<span class="font-medium">
-			{item.typeStr}
+			{compactCard ? item.selectTypeStr || item.typeStr : item.typeStr}
 		</span>
 		{#if webCardHeaderTop}
 			<span class="divider">{' · '}</span>
@@ -154,8 +152,7 @@
 			galleryCard && [
 				'resource-image mx-auto mb-2 flex w-full items-end justify-center',
 				aspectRatio === 'square' && 'aspect-square rounded-lg'
-			],
-			compactCard && 'relative flex'
+			]
 		]}
 	>
 		{#if item.image}
@@ -178,13 +175,6 @@
 				]}
 				onload={fadeInImage ? () => (loadedImage = true) : undefined}
 			/>
-			{#if compactCard && !isPerson && item[JsonLd.TYPE] !== 'Text'}
-				<div class="type-icon absolute -top-1.5 -left-1.5">
-					<div class="bg-page rounded-sm border border-neutral-100 p-1">
-						<TypeIcon type={item.typeForIcon} class="size-3" />
-					</div>
-				</div>
-			{/if}
 		{:else}
 			<div
 				class={[
@@ -282,8 +272,8 @@
 				<div class="card-image">{@render image()}</div>
 			{/if}
 		{/if}
-		<div class="card-content flex flex-col">
-			<header id={titleId}>
+		<div class={['card-content', !compactCard && 'flex flex-col', compactCard && 'grid']}>
+			<header id={titleId} class="card-title">
 				<!-- header-top -->
 				{#if item.typeStr && !hideType && !compactCard}
 					{@render cardHeaderTop(Elem.P)}
@@ -296,14 +286,13 @@
 							'card-header-title decorated-heading',
 							defaultCard && 'text-base',
 							galleryCard && 'text-base line-clamp-3',
-							compactCard && 'text-sm inline gap-1 line-clamp-1'
+							compactCard && 'text-sm line-clamp-2'
 						]}
 					>
 						{#if resourceLink}
 							<a
 								href={resourceLink}
 								class="resource-link hover:text-link focus:text-link hover:underline focus:underline"
-								class:link={compactCard}
 								aria-describedby={`${bodyId} ${footerId}`}
 								onclick={passAlongAdjacentSearchResults}
 							>
@@ -311,32 +300,6 @@
 							</a>
 						{:else}
 							<span class="block">{@render heading()}</span>
-						{/if}
-						{#if compactCard && cardBody}
-							<span class="font-normal">{' / '}</span>
-							<span class="font-normal">
-								<DecoratedData2
-									data={cardBody}
-									showLabels={ShowLabelsOptions.Never}
-									{allowLinks}
-									{allowPopovers}
-									limit={{
-										contribution: 1,
-										hasPart: 1,
-										related: 1,
-										broader: 1,
-										narrower: 1,
-										identifiedBy: 1
-									}}
-									suppressProperty={[
-										'isPartOf.identifiedBy',
-										'isPartOf.publication',
-										...(suppressProperty || [])
-									]}
-									parent={Elem.Span}
-									skipOuter={true}
-								/>
-							</span>
 						{/if}
 					</svelte:element>
 				</hgroup>
@@ -367,14 +330,14 @@
 					</p>
 				{/if}
 			</header>
-			{#if cardBody && !compactCard}
+			{#if cardBody}
 				<!-- card-body -->
-				<div class="card-body mt-1 text-sm" id={bodyId}>
+				<div class={['card-body text-sm', !compactCard && 'mt-1']} id={bodyId}>
 					<DecoratedData2
 						data={cardBody}
 						showLabels={ShowLabelsOptions.DefaultOff}
 						limit={{
-							contribution: galleryCard ? 1 : 3,
+							contribution: defaultCard ? 3 : 1,
 							hasPart: 5,
 							related: 5,
 							broader: 5,
@@ -396,20 +359,23 @@
 		</div>
 		{#if item.selectTypeStr || cardFooter || isBibliography}
 			<!-- card-footer -->
-			<footer id={footerId} class={['card-footer mt-1', compactCard && 'inline']}>
+			<footer id={footerId} class={['card-footer', compactCard ? 'grid' : 'mt-1']}>
+				{#if compactCard}
+					{@render cardHeaderTop(Elem.Span)}
+				{/if}
 				{#if isBibliography}
 					{@render bibliographyLink()}
 				{/if}
-				{#if item.selectTypeStr}
+				{#if item.selectTypeStr && !compactCard}
 					<span class="select-type-str text-body font-medium">
 						{item.selectTypeStr}
 					</span>
 				{/if}
-				{#if item.selectTypeStr && cardFooter}
+				{#if item.selectTypeStr && cardFooter && !compactCard}
 					<span class="divider whitespace-pre-wrap">{'·'}</span>
 				{/if}
 				{#if cardFooter}
-					<span>
+					<span class="card-footer-details">
 						{#each cardFooter?.[Fmt.DISPLAY] as obj, index (index)}
 							{#if obj[Fmt.PROP] === 'hasInstance'}
 								{@const instances = getInstanceData(obj[Fmt.VALUE])}
@@ -455,17 +421,13 @@
 						{/each}
 					</span>
 				{/if}
-				{#if compactCard}
-					<span class="divider">{'·'}</span>
-					{@render cardHeaderTop(Elem.Span)}
-				{/if}
 			</footer>
 		{/if}
 		{#if allowActions}
 			<!-- card actions -->
 			<ResourceCardActions {item} {id} {variant} />
 		{/if}
-		{#if item._debug && !galleryCard}
+		{#if item._debug && defaultCard}
 			<!-- debug -->
 			<SearchItemDebug debugInfo={item._debug} />
 		{/if}
@@ -546,10 +508,8 @@
 
 		&.compact {
 			/* Compact variant */
-			grid-template-columns: minmax(0px, auto) 48px 1fr auto auto;
-			grid-template-areas:
-				'select image content actions'
-				'select image footer actions';
+			grid-template-columns: 48px 2fr 1fr 200px;
+			grid-template-areas: 'image content footer actions';
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {
@@ -559,6 +519,31 @@
 			&:has(.instances-years) .select-type-str,
 			&:has(.instances-years) .select-type-str + .divider {
 				display: none;
+			}
+
+			.card-header-top,
+			.card-header-extra,
+			.card-footer {
+				font-size: var(--text-xs);
+				color: var(--color-body);
+				font-weight: var(--font-weight-normal);
+			}
+
+			& .card-content {
+				column-gap: calc(var(--spacing) * 4);
+				grid-template-columns: 2fr 1fr;
+				grid-template-areas: 'title body';
+			}
+
+			& .card-footer {
+				column-gap: calc(var(--spacing) * 4);
+				grid-template-columns: 1fr 1fr;
+				grid-template-areas: 'header-top footer-details';
+			}
+
+			&.selectable {
+				grid-template-columns: minmax(0px, auto) 48px 1fr 1fr 200px;
+				grid-template-areas: 'select image content footer actions';
 			}
 		}
 
@@ -580,8 +565,24 @@
 		}
 	}
 
+	.card-header-top {
+		grid-area: header-top;
+	}
+
+	.card-title {
+		grid-area: title;
+	}
+
+	.card-body {
+		grid-area: body;
+	}
+
 	.card-footer {
 		grid-area: footer;
+	}
+
+	.card-footer-details {
+		grid-area: footer-details;
 	}
 
 	.card-body {

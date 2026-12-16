@@ -30,6 +30,8 @@
 	const modal = getModalContext();
 
 	const defaultCard = $derived(variant === 'default');
+	const galleryCard = $derived(variant === 'gallery');
+	const compactCard = $derived(variant === 'compact');
 
 	// better way to check if data is an instance?
 	const isInstanceCard = $derived(
@@ -78,9 +80,10 @@
 
 <div
 	class={[
-		'card-actions flex flex-wrap w-full pt-1.5 print:hidden',
-		defaultCard && 'justify-end gap-1 sm:pt-0',
-		!defaultCard && 'mt-auto gap-2'
+		'card-actions flex flex-wrap w-full print:hidden',
+		defaultCard && 'justify-end gap-1 pt-1.5 sm:pt-0',
+		galleryCard && 'pt-1.5 mt-auto gap-2',
+		compactCard && 'items-start gap-2'
 	]}
 >
 	{#if isLibraryCard(item)}
