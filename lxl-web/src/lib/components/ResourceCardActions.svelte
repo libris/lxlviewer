@@ -14,7 +14,7 @@
 	import { Elem, ShowLabelsOptions } from '#lib/types/decoratedData.ts';
 	import DecoratedData2 from '#lib/components/DecoratedData2.svelte';
 	import MyLibsHoldingIndicator from '#lib/components/MyLibsHoldingIndicator.svelte';
-	import BiHouse from '~icons/bi/house';
+	import IconLibrary from '~icons/custom/library';
 	import BiQuote from '~icons/bi/quote';
 	import BiHeartFill from '~icons/bi/heart-fill';
 	import BiHeart from '~icons/bi/heart';
@@ -188,7 +188,7 @@
 			{#if item.heldByMyLibraries}
 				<MyLibsHoldingIndicator libraries={item.heldByMyLibraries} />
 			{:else}
-				<BiHouse class="text-neutral-500" />
+				<IconLibrary class="text-neutral-500" />
 			{/if}
 		</span>
 		{#if item.heldBySubset}
@@ -222,5 +222,6 @@
 
 	:global(.resource-card.compact) .btn-variant-card {
 		font-size: var(--text-xs);
+		line-height: var(--leading-normal);
 	}
 </style>

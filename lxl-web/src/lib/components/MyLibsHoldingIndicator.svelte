@@ -3,7 +3,7 @@
 	import popover from '#lib/actions/popover/index.js';
 	import type { LibOrg, LibraryId, LibraryWithLinks, OrgId } from '#lib/types/holdings.js';
 	import { isLibraryOrg } from '#lib/utils/holdings.js';
-	import BiHouseHeart from '~icons/bi/house-heart';
+	import IconLibraryHeart from '~icons/custom/library-heart';
 
 	type IndicatorProps = {
 		libraries: string[];
@@ -35,7 +35,7 @@
 		placeAsSibling: false
 	}}
 >
-	<BiHouseHeart aria-hidden="true" class="libraries-indicator" />
+	<IconLibraryHeart aria-hidden="true" class="libraries-indicator" />
 </span>
 
 <style>
