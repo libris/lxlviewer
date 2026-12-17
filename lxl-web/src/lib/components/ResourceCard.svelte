@@ -508,7 +508,7 @@
 
 		&.compact {
 			/* Compact variant */
-			grid-template-columns: 48px 2fr 1fr 200px;
+			grid-template-columns: 48px 3fr 2fr 220px;
 			grid-template-areas: 'image content footer actions';
 
 			& :global(.person-extra),
@@ -542,7 +542,7 @@
 			}
 
 			&.selectable {
-				grid-template-columns: minmax(0px, auto) 48px 1fr 1fr 200px;
+				grid-template-columns: minmax(0px, auto) 48px 3fr 2fr 220px;
 				grid-template-areas: 'select image content footer actions';
 			}
 		}

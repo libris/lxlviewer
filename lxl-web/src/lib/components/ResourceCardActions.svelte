@@ -80,10 +80,10 @@
 
 <div
 	class={[
-		'card-actions flex flex-wrap w-full print:hidden',
-		defaultCard && 'justify-end gap-1 pt-1.5 sm:pt-0',
-		galleryCard && 'pt-1.5 mt-auto gap-2',
-		compactCard && 'items-start gap-2'
+		'card-actions w-full print:hidden',
+		defaultCard && 'flex flex-wrap justify-end gap-1 pt-1.5 sm:pt-0',
+		galleryCard && 'flex flex-wrap pt-1.5 mt-auto gap-2',
+		compactCard && 'grid gap-1'
 	]}
 >
 	{#if isLibraryCard(item)}
@@ -103,6 +103,7 @@
 {#snippet freeOnline()}
 	<a
 		class={[
+			'free-online-btn',
 			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
 			!defaultCard && 'btn-variant-card link-subtle'
 		]}
@@ -121,6 +122,7 @@
 {#snippet citeBtn()}
 	<a
 		class={[
+			'cite-btn',
 			defaultCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
 			!defaultCard && 'btn-variant-card link-subtle'
 		]}
@@ -138,6 +140,7 @@
 		userSettings.myLibraries && Object.keys(userSettings.myLibraries).includes(item.libraryId)}
 	<button
 		class={[
+			'fav-library-btn',
 			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
 			!defaultCard && 'btn-variant-card link-subtle'
 		]}
@@ -175,6 +178,7 @@
 {#snippet holdingsButton()}
 	<a
 		class={[
+			'holdings-btn',
 			defaultCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
 			!defaultCard && 'btn-variant-card link-subtle'
 		]}
@@ -211,6 +215,26 @@
 <style lang="postcss">
 	.card-actions {
 		grid-area: actions;
+		grid-template-columns: 1fr 1fr;
+		grid-template-areas:
+			'free-online holdings'
+			'fav-library cite';
+	}
+
+	.holdings-btn {
+		grid-area: holdings;
+	}
+
+	.free-online-btn {
+		grid-area: free-online;
+	}
+
+	.cite-btn {
+		grid-area: cite;
+	}
+
+	.fav-library-btn {
+		grid-area: fav-library;
 	}
 
 	.btn-variant-card {
@@ -223,5 +247,6 @@
 	:global(.resource-card.compact) .btn-variant-card {
 		font-size: var(--text-xs);
 		line-height: var(--leading-normal);
+		align-items: start;
 	}
 </style>
