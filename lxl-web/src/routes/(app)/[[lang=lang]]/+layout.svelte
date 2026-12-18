@@ -60,8 +60,8 @@
 </svelte:head>
 <div class={['app contents', page.data.subsetMapping && 'subset']}>
 	<AppBar />
-	<div class="content-wrapper flex">
-		<div class="main-wrapper flex-1">
+	<div class="content-wrapper flex flex-1">
+		<div class="main-wrapper flex flex-1 flex-col">
 			<main
 				id="content"
 				class={['@container flex flex-1 scroll-mt-24 flex-col', !isHomeRoute && 'content']}
