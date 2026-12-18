@@ -14,9 +14,9 @@
 	import HoldingsNearMeBtn from './HoldingsNearMeBtn.svelte';
 	import Holder from './Holder.svelte';
 	import BiSearch from '~icons/bi/search';
-	// import BiHouseHeart from '~icons/bi/house-heart';
+	// import IconLibraryHeart from '~icons/custom/library-heart';
+	import IconLibraryOrg from '~icons/custom/library-org';
 	import IconChevron from '~icons/bi/chevron-down';
-	import BiHouses from '~icons/bi/houses';
 
 	type Props = {
 		holders: (LibraryWithLinksAndInstances | UnknownLibrary)[];
@@ -118,7 +118,7 @@
 			id: 'my-libraries-section',
 			title: page.data.t('myPages.favouriteLibraries'),
 			data: myLibsHolders
-			// icon: BiHouseHeart
+			// icon: IconLibraryHeart
 		}
 	]);
 </script>
@@ -157,7 +157,7 @@
 						<li>
 							<h3 class="mb-3 flex items-center gap-2" data-testid="holdings-org-label">
 								<span aria-hidden="true" class="text-subtle text-base">
-									<BiHouses class="text-subtle size-3" />
+									<IconLibraryOrg class="text-subtle size-3" />
 								</span>
 								<span>{holder.name}</span>
 							</h3>

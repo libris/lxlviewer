@@ -14,7 +14,7 @@
 	import { Elem, ShowLabelsOptions } from '#lib/types/decoratedData.ts';
 	import DecoratedData2 from '#lib/components/DecoratedData2.svelte';
 	import MyLibsHoldingIndicator from '#lib/components/MyLibsHoldingIndicator.svelte';
-	import BiHouse from '~icons/bi/house';
+	import IconLibrary from '~icons/custom/library';
 	import BiQuote from '~icons/bi/quote';
 	import BiHeartFill from '~icons/bi/heart-fill';
 	import BiHeart from '~icons/bi/heart';
@@ -29,7 +29,9 @@
 	const { item, id, variant = 'default' }: Props = $props();
 	const modal = getModalContext();
 
+	const defaultCard = $derived(variant === 'default');
 	const galleryCard = $derived(variant === 'gallery');
+	const compactCard = $derived(variant === 'compact');
 
 	// better way to check if data is an instance?
 	const isInstanceCard = $derived(
@@ -78,9 +80,11 @@
 
 <div
 	class={[
-		'card-actions flex flex-wrap w-full gap-1 pt-1.5 print:hidden',
-		!galleryCard && 'justify-end gap-1 sm:pt-0',
-		galleryCard && 'mt-auto gap-2'
+		'card-actions w-full print:hidden',
+		defaultCard && 'flex flex-wrap justify-end gap-1 pt-1.5 sm:pt-0',
+		galleryCard && 'flex flex-wrap pt-1.5 mt-auto gap-2',
+		compactCard &&
+			'flex flex-col items-end justify-end gap-2 @2xl/card:grid @2xl/card:pt-0 @2xl/card:items-start'
 	]}
 >
 	{#if isLibraryCard(item)}
@@ -100,8 +104,9 @@
 {#snippet freeOnline()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			'free-online-btn',
+			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={firstMediaLink}
 		target="_blank"
@@ -118,8 +123,9 @@
 {#snippet citeBtn()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			'cite-btn',
+			defaultCard && 'btn btn-primary h-7 min-w-22.5 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={getCiteLink(page.url, id)}
 		onclick={(event) => handleClickCite(event, id, modal)}
@@ -135,8 +141,9 @@
 		userSettings.myLibraries && Object.keys(userSettings.myLibraries).includes(item.libraryId)}
 	<button
 		class={[
-			!galleryCard && 'btn btn-primary h-7 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			'fav-library-btn',
+			defaultCard && 'btn btn-primary h-7 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		type="button"
 		onclick={() =>
@@ -172,8 +179,9 @@
 {#snippet holdingsButton()}
 	<a
 		class={[
-			!galleryCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
-			galleryCard && 'btn-gallery-card link-subtle'
+			'holdings-btn',
+			defaultCard && 'btn btn-primary h-7 min-w-28 rounded-full md:h-8',
+			!defaultCard && 'btn-variant-card link-subtle'
 		]}
 		href={page.data.localizeHref(getHoldingsLink(page.url, id))}
 		data-sveltekit-preload-data={isInstanceCard ? 'false' : ''}
@@ -185,7 +193,7 @@
 			{#if item.heldByMyLibraries}
 				<MyLibsHoldingIndicator libraries={item.heldByMyLibraries} />
 			{:else}
-				<BiHouse class="text-neutral-500" />
+				<IconLibrary class="text-neutral-500" />
 			{/if}
 		</span>
 		{#if item.heldBySubset}
@@ -208,12 +216,38 @@
 <style lang="postcss">
 	.card-actions {
 		grid-area: actions;
+		grid-template-columns: 1fr 1fr;
+		grid-template-areas:
+			'holdings free-online'
+			'fav-library cite';
 	}
 
-	.btn-gallery-card {
+	.holdings-btn {
+		grid-area: holdings;
+	}
+
+	.free-online-btn {
+		grid-area: free-online;
+	}
+
+	.cite-btn {
+		grid-area: cite;
+	}
+
+	.fav-library-btn {
+		grid-area: fav-library;
+	}
+
+	.btn-variant-card {
 		display: flex;
 		align-items: center;
 		gap: calc(var(--spacing) * 1);
 		font-size: var(--text-sm);
+	}
+
+	:global(.resource-card.compact) .btn-variant-card {
+		font-size: var(--text-xs);
+		line-height: var(--leading-normal);
+		height: fit-content;
 	}
 </style>

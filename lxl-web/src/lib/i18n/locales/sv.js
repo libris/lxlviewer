@@ -240,7 +240,8 @@ export default {
 	viewMode: {
 		label: 'Visningsläge',
 		default: 'Standardvy',
-		gallery: 'Gallerivy'
+		gallery: 'Gallerivy',
+		compact: 'Kompakt vy'
 	},
 	errors: {
 		somethingWentWrong: 'Något gick fel',
