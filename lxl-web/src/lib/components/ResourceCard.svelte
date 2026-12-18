@@ -247,7 +247,7 @@
 			variant,
 			!page.data.features.resourceImages && 'no-image',
 			variant === 'default' && 'p-3',
-			compactCard && 'px-3 py-1.5',
+			compactCard && 'px-2 lg:px-3 py-1.5',
 			selectable && 'selectable'
 		]}
 		data-testid="resource-card"
@@ -272,7 +272,7 @@
 				<div class="card-image">{@render image()}</div>
 			{/if}
 		{/if}
-		<div class={['card-content', !compactCard && 'flex flex-col', compactCard && 'grid']}>
+		<div class={['card-content', !compactCard && 'flex flex-col', compactCard && '@2xl/card:grid']}>
 			<header id={titleId} class="card-title">
 				<!-- header-top -->
 				{#if item.typeStr && !hideType && !compactCard}
@@ -359,7 +359,7 @@
 		</div>
 		{#if item.selectTypeStr || cardFooter || isBibliography}
 			<!-- card-footer -->
-			<footer id={footerId} class={['card-footer', compactCard ? 'grid' : 'mt-1']}>
+			<footer id={footerId} class={['card-footer', compactCard ? '@2xl/card:grid' : 'mt-1']}>
 				{#if compactCard}
 					{@render cardHeaderTop(Elem.Span)}
 				{/if}
@@ -508,8 +508,15 @@
 
 		&.compact {
 			/* Compact variant */
-			grid-template-columns: 48px 3fr 2fr 220px;
-			grid-template-areas: 'image content footer actions';
+			grid-template-columns: 48px 1fr 1fr;
+			grid-template-areas:
+				'image content content'
+				'image footer actions';
+
+			@container card (min-width: 672px) {
+				grid-template-columns: 48px 3fr 2fr 220px;
+				grid-template-areas: 'image content footer actions';
+			}
 
 			& :global(.person-extra),
 			& :global(.contribution-role) {
@@ -531,7 +538,7 @@
 
 			& .card-content {
 				column-gap: calc(var(--spacing) * 4);
-				grid-template-columns: 2fr 1fr;
+				grid-template-columns: 3fr 2fr;
 				grid-template-areas: 'title body';
 			}
 
@@ -542,8 +549,16 @@
 			}
 
 			&.selectable {
-				grid-template-columns: minmax(0px, auto) 48px 3fr 2fr 220px;
-				grid-template-areas: 'select image content footer actions';
+				/* selectable compact */
+				grid-template-columns: minmax(20px, auto) 48px 1fr 1fr;
+				grid-template-areas:
+					'select image content content'
+					'select image footer actions';
+
+				@container card (min-width: 672px) {
+					grid-template-columns: minmax(20px, auto) 48px 3fr 2fr 220px;
+					grid-template-areas: 'select image content footer actions';
+				}
 			}
 		}
 

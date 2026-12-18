@@ -83,7 +83,8 @@
 		'card-actions w-full print:hidden',
 		defaultCard && 'flex flex-wrap justify-end gap-1 pt-1.5 sm:pt-0',
 		galleryCard && 'flex flex-wrap pt-1.5 mt-auto gap-2',
-		compactCard && 'grid gap-1'
+		compactCard &&
+			'flex flex-col items-end justify-end gap-2 @2xl/card:grid @2xl/card:pt-0 @2xl/card:items-start'
 	]}
 >
 	{#if isLibraryCard(item)}
@@ -217,7 +218,7 @@
 		grid-area: actions;
 		grid-template-columns: 1fr 1fr;
 		grid-template-areas:
-			'free-online holdings'
+			'holdings free-online'
 			'fav-library cite';
 	}
 
@@ -247,6 +248,6 @@
 	:global(.resource-card.compact) .btn-variant-card {
 		font-size: var(--text-xs);
 		line-height: var(--leading-normal);
-		align-items: start;
+		height: fit-content;
 	}
 </style>
