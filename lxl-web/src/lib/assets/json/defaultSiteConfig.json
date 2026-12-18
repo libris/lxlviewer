@@ -96,7 +96,7 @@
 			},
 			{
 				"headingByLang": { "sv": "Ny skönlitteratur på svenska", "en": "New fiction in Swedish" },
-				"findHref": "/find?_q=language%3A\"lang%3Aswe\"+category:\"saogf:Sk%25C3%25B6nlitteratur\"+excludePreliminary&_sort=-%40reverse.instanceOf.publication.librissearch:year",
+				"findHref": "/find?_q=language%3A\"lang%3Aswe\"+category:\"saogf:Sk%25C3%25B6nlitteratur\"+excludePreliminary&_sort=-yearPublished",
 				"previewParams": {
 					"_q": "language:\"lang:swe\" category:\"saogf:Sk%C3%B6nlitteratur\" instanceType:PhysicalResource excludePreliminary existsImage NOT (instanceCategory:\"https://id.kb.se/term/saobf/Braille\" meta.@type:(VirtualRecord))",
 					"_limit": 20,
@@ -114,7 +114,7 @@
 			},
 			{
 				"headingByLang": { "sv": "Nya avhandlingar", "en": "New dissertations" },
-				"findHref": "/find?_q=workCategory%3A\"saogf%3AAvhandlingar\"&_sort=-%40reverse.instanceOf.publication.librissearch%3Ayear",
+				"findHref": "/find?_q=workCategory%3A\"saogf%3AAvhandlingar\"&_sort=-yearPublished",
 				"previewParams": {
 					"_q": "workCategory:\"saogf:Avhandlingar\" existsImage",
 					"_limit": 20,
@@ -156,7 +156,7 @@
 			},
 			{
 				"headingByLang": { "sv": "Ny facklitteratur", "en": "New non-fiction" },
-				"findHref": "/find?_q=category:\"saogf:Facklitteratur\"+yearPublished%3A-2026&_sort=-%40reverse.instanceOf.publication.librissearch%3Ayear",
+				"findHref": "/find?_q=category:\"saogf:Facklitteratur\"+yearPublished%3A-2026&_sort=-yearPublished",
 				"previewParams": {
 					"_q": "category:\"saogf:Facklitteratur\" yearPublished:-2026 existsImage NOT (instanceCategory:\"https://id.kb.se/term/saobf/Braille\" meta.@type:(VirtualRecord))",
 					"_limit": 20,
