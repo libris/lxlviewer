@@ -89,16 +89,18 @@
 		>{#if image || type}{@render imageSnippet()}{/if}{#if tilde}{'~ '}{/if}{valueLabel}</span
 	>
 {/snippet}
-{#snippet removeLinkSnippet()}
+{#snippet removeLinkSnippet(removeLink: string)}
 	<a
 		href={page.data.localizeHref(removeLink)}
 		class="lxl-qualifier-remove"
 		aria-label={`${page.data.t('search.removeFilter')} ${pillText}`}
-		><IconClose class="mb-0.5 inline" aria-hidden="true" /></a
+		><IconClose class="mb-0.5 inline pointer-events-none" aria-hidden="true" /></a
 	>
 {/snippet}
 
-{#if keyLabel}{@render keyLabelSnippet()}{/if}{#if operator}{@render operatorSnippet()}{/if}{#if valueLabel}{@render valueLabelSnippet()}{/if}{#if valueLabel && removeLink}{@render removeLinkSnippet()}{/if}
+{#if keyLabel}{@render keyLabelSnippet()}{/if}{#if operator}{@render operatorSnippet()}{/if}{#if valueLabel}{@render valueLabelSnippet()}{/if}{#if valueLabel && removeLink}{@render removeLinkSnippet(
+		removeLink
+	)}{/if}
 
 <style lang="postcss">
 	/** TODO: Add when resource links are available 

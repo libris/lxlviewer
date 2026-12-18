@@ -16,10 +16,24 @@ test('clicking a qualifier pill expands dialog', async ({ page }) => {
 	await page.goto(
 		'/find?_q=workCategory%3A"saogf%3AFacklitteratur"+&_limit=20&_offset=0&_sort=&_spell=true'
 	);
-	const dialog = await page.locator('#appbar-lg-search-dialog');
+	const dialog = page.locator('#appbar-lg-search-dialog');
 	await expect(dialog).not.toHaveAttribute('open');
 	await page.getByTestId('supersearch').locator('.atomic').first().click({ force: true });
 	await expect(dialog).toHaveAttribute('open');
+});
+
+test('clicking the remove link does not expand dialog', async ({ page }) => {
+	await page.goto(
+		'/find?_q=workCategory%3A"saogf%3AFacklitteratur"+&_limit=20&_offset=0&_sort=&_spell=true'
+	);
+	const dialog = page.locator('#appbar-lg-search-dialog');
+	await expect(dialog).not.toHaveAttribute('open');
+	await page
+		.getByTestId('supersearch')
+		.locator('.lxl-qualifier-remove')
+		.first()
+		.click({ force: true });
+	await expect(dialog).not.toHaveAttribute('open');
 });
 
 test('type & enter performs search', async ({ page }) => {

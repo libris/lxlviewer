@@ -41,7 +41,12 @@ class QualifierWidget extends WidgetType {
 			}
 		};
 
-		this.ignoreEvent = () => {
+		this.ignoreEvent = (e) => {
+			const maybeLink = e.target as HTMLAnchorElement;
+			if (maybeLink?.href) {
+				// don't expand on remove link click
+				return true;
+			}
 			return false;
 		};
 
