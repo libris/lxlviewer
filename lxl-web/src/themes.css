@@ -39,3 +39,17 @@
 	--theme-primary-900: oklch(43% 0.065 245);
 	--theme-primary-950: oklch(34% 0.05 245);
 }
+
+[data-theme='suecia'] {
+	--theme-primary-50: oklch(97.9% 0.007 256.4);
+	--theme-primary-100: oklch(95.9% 0.014 256.4);
+	--theme-primary-200: oklch(91.5% 0.025 256.4);
+	--theme-primary-300: oklch(86% 0.036 256.4);
+	--theme-primary-400: oklch(74% 0.05 256.4);
+	--theme-primary-500: oklch(60.7% 0.058 256.4); /* #6c84a5 */
+	--theme-primary-600: oklch(55.7% 0.055 256.4);
+	--theme-primary-700: oklch(50.7% 0.051 256.4);
+	--theme-primary-800: oklch(45% 0.044 256.4);
+	--theme-primary-900: oklch(36% 0.036 256.4);
+	--theme-primary-950: oklch(28.5% 0.028 256.4);
+}
