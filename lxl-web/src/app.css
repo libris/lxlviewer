@@ -80,6 +80,17 @@
 	src: url('https://cdn.kb.se/fonts/kb/KBDisplay-Regular.woff2') format('woff2');
 }
 
+/* logo font for the Suecia site, see https://cdn.kb.se/fonts/suecia/suecia.css */
+@font-face {
+	font-family: 'Suecia';
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src:
+		url('https://cdn.kb.se/fonts/suecia/suecia.woff2') format('woff2'),
+		url('https://cdn.kb.se/fonts/suecia/suecia.woff') format('woff');
+}
+
 @font-face {
 	font-family: 'KB Serif';
 	font-style: italic;

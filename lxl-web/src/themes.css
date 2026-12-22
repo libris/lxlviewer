@@ -52,4 +52,6 @@
 	--theme-primary-800: oklch(45% 0.044 256.4);
 	--theme-primary-900: oklch(36% 0.036 256.4);
 	--theme-primary-950: oklch(28.5% 0.028 256.4);
+
+	--font-display: 'Suecia', 'KB Display', var(--font-heading-fallback);
 }
