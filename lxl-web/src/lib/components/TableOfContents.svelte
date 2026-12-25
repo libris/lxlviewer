@@ -176,8 +176,4 @@
 		color: var(--color-body);
 		font-weight: var(--font-weight-medium);
 	}
-
-	label:has(input[type='checkbox']:focus-visible) {
-		outline: auto;
-	}
 </style>
