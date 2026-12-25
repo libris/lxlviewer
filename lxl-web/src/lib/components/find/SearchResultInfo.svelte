@@ -14,6 +14,7 @@
 	import BiChevronDown from '~icons/bi/chevron-down';
 	import BiGrid from '~icons/bi/grid';
 	import BiViewList from '~icons/bi/view-list';
+	import BiListUl from '~icons/bi/list-ul';
 
 	type SearchResultInfoProps = {
 		searchResult: SearchResult;
@@ -55,9 +56,13 @@
 
 	const displayOptions = $derived([
 		{ value: 'default', label: page.data.t('viewMode.default') },
-		{ value: 'gallery', label: page.data.t('viewMode.gallery') }
+		{ value: 'gallery', label: page.data.t('viewMode.gallery') },
+		{ value: 'compact', label: page.data.t('viewMode.compact') }
 	]);
-	let DisplayIcon = $derived(viewMode === 'gallery' ? BiGrid : BiViewList);
+
+	let DisplayIcon = $derived(
+		viewMode === 'gallery' ? BiGrid : viewMode === 'compact' ? BiListUl : BiViewList
+	);
 
 	function toggleSelectAll(e: Event) {
 		const checkbox = e.target as HTMLInputElement;

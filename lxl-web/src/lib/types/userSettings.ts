@@ -42,4 +42,4 @@ export enum SettingsParams {
 	favouriteLibraries = 'favouriteLibraries'
 }
 
-export type ViewMode = 'default' | 'gallery';
+export type ViewMode = 'default' | 'gallery' | 'compact';

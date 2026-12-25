@@ -20,8 +20,8 @@
 	import BiVectorPen from '~icons/bi/vector-pen';
 	import BiTag from '~icons/bi/tag';
 	import BiGlobe from '~icons/bi/globe';
-	import BiHouse from '~icons/bi/house';
-	import BiHouses from '~icons/bi/houses';
+	import IconLibrary from '~icons/custom/library';
+	import IconLibraryOrg from '~icons/custom/library-org';
 	import BiAlphabet from '~icons/bi/alphabet-uppercase';
 	import BiGeoAlt from '~icons/bi/geo-alt';
 	import BiClockHistory from '~icons/bi/clock-history';
@@ -42,8 +42,8 @@
 		GenreForm: BiTag,
 		Geographic: BiGeoAlt,
 		Language: BiGlobe,
-		Library: BiHouse,
-		'bibdb:Organization': BiHouses,
+		Library: IconLibrary,
+		'bibdb:Organization': IconLibraryOrg,
 		Organization: BiBank,
 		Person: BiPerson,
 		Temporal: BiClockHistory,

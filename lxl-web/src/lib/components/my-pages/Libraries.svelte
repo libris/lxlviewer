@@ -11,7 +11,7 @@
 	import { useSearchRequest } from 'supersearch';
 	import ResourceCard from '#lib/components/ResourceCard.svelte';
 	import BiSearch from '~icons/bi/search';
-	import BiHouseHeart from '~icons/bi/house-heart';
+	import IconLibraryHeart from '~icons/custom/library-heart';
 
 	type Props = {
 		q: string | null;
@@ -146,7 +146,7 @@
 	<!-- favourite libraries -->
 	<div class="w-full lg:w-6/12">
 		<h2 id="my-libraries" class="mt-4 flex items-center gap-2 font-medium">
-			<BiHouseHeart class="libraries-indicator" aria-hidden="true" />
+			<IconLibraryHeart class="libraries-indicator" aria-hidden="true" />
 			<span>{page.data.t('myPages.myFavouriteLibraries')}</span>
 		</h2>
 		<p class="mt-2 text-sm" role="status" aria-atomic="true">
